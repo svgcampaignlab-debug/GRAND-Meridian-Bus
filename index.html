@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grand Meridian · Malappuram</title>
+<meta name="claude:search" content="A tourist bus fleet manager for a four-coach operator in Malayalam. Drivers sign in with their phone number to enter trip collection sheets and upload diesel bills; the owner signs in to record bookings, see accounts and reports. A shared booking calendar shows which coach is booked on which day. Deep navy and gold look with an animated coach on a road and a letter-by-letter brand title.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wdth,wght@75..125,400..800&family=Manjari:wght@400;700&family=Outfit:wght@400;600;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,800;1,9..144,900&display=swap">
+<style>
+:root{--ink:#16203f;--ink2:#46506e;--muted:#6c7593;--line:#e3e8f1;--soft:#f4f6fb;--gold:#f5b93a;--gold2:#ffd36a;--navy:#0a2259;--deep:#06132e;
+--blue:#2f5fb3;--green:#2e9e48;--orange:#ef7d1a;--purple:#6b3fa0;--magenta:#e0137c;--red:#e53935;
+--ml:"Anek Malayalam","Manjari","Noto Sans Malayalam",system-ui,sans-serif;--en:"Outfit",ui-sans-serif,system-ui,sans-serif;
+--r:22px;--sh:0 1px 2px rgba(6,19,46,.08),0 10px 28px rgba(6,19,46,.16);--topH:66px;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.55 var(--ml);overflow-x:clip;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+a{color:inherit}
+.en{font-family:var(--en)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== background ===== -->
+<style>
+.facets{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.facets svg{position:absolute;inset:0;width:100%;height:100%}
+.facets::after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 46%,rgba(255,255,255,.07) 50%,transparent 54%);animation:sweep 14s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-40%)}60%,100%{transform:translateX(40%)}}
+</style>
+<div class="facets" aria-hidden="true">
+<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bgv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06132e"/><stop offset=".55" stop-color="#0a2259"/><stop offset="1" stop-color="#071a45"/></linearGradient>
+<pattern id="kol" width="120" height="120" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e8c26a" stroke-width="1.1" opacity=".12"><circle cx="60" cy="60" r="22"/><path d="M60 30 L90 60 L60 90 L30 60Z"/><circle cx="60" cy="60" r="4" fill="#e8c26a"/><circle cx="0" cy="0" r="10"/><circle cx="120" cy="0" r="10"/><circle cx="0" cy="120" r="10"/><circle cx="120" cy="120" r="10"/></g></pattern>
+<radialGradient id="gl1" cx=".85" cy=".1" r=".6"><stop offset="0" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+<radialGradient id="gl2" cx=".05" cy=".95" r=".55"><stop offset="0" stop-color="#f5b93a" stop-opacity=".18"/><stop offset="1" stop-color="#f5b93a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="1000" fill="url(#bgv)"/><rect width="1600" height="1000" fill="url(#kol)"/>
+<rect width="1600" height="1000" fill="url(#gl1)"/><rect width="1600" height="1000" fill="url(#gl2)"/>
+<path d="M0 980 Q400 900 800 960 T1600 940 V1000 H0Z" fill="#0f2f73" opacity=".7"/>
+</svg>
+</div>
+
+<!-- ===== splash ===== -->
+<style>
+.splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;color:#fff;cursor:pointer;background:radial-gradient(circle at 50% 42%,#1746a2 0,#0a1f4d 45%,#030a1c 100%);transition:opacity .9s ease,transform .9s ease,visibility 0s .9s}
+.splash.out{opacity:0;visibility:hidden;transform:scale(1.06)}
+.splash::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,205,120,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,205,120,.06) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000,transparent 70%);mask-image:radial-gradient(circle at 50% 45%,#000,transparent 70%)}
+.streaks span{position:absolute;left:100%;top:var(--t);height:2px;width:34vw;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c,#ffcf70),transparent);opacity:.75;animation:streak var(--d) linear var(--dl) infinite}
+@keyframes streak{to{transform:translateX(-175vw)}}
+.sl{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px;width:100%}
+.sbus{width:min(300px,70vw);animation:busIn 1.4s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+@keyframes busIn{from{transform:translateX(-120vw)}75%{transform:translateX(8px)}}
+.wm{margin:20px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .3em;font-family:var(--en);font-weight:900;font-size:clamp(40px,10.5vw,84px);line-height:1;letter-spacing:-.01em;perspective:600px}
+.wm .w{display:inline-flex}
+.wm .ch{display:inline-block;animation:chIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.9s + var(--i)*55ms)}
+.gold{background:linear-gradient(100deg,#fff3c4 0%,#f5b93a 35%,#ff9a1a 55%,#fff3c4 70%,#f5b93a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.wm .w2 .ch{font-family:"Fraunces",serif;font-style:italic;font-weight:900;background:linear-gradient(90deg,#ffd23f,#ff9a1a 55%,#ff5e7f);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.03em}
+@keyframes chIn{from{opacity:0;transform:translateY(46px) rotateX(-90deg)}}
+@keyframes shine{to{background-position:-250% 0}}
+.swoosh{width:min(380px,74vw);height:22px;margin-top:6px}
+.swoosh path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1s cubic-bezier(.6,0,.2,1) 1.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.city{margin:8px 0 0;font-family:var(--en);font-weight:700;font-size:clamp(15px,3.4vw,20px);letter-spacing:.55em;padding-left:.55em;color:#cfdcf7;animation:fadeUp .8s 1.8s both}
+.tg{margin:10px 0 0;font-family:var(--ml);font-weight:800;font-size:clamp(16px,3.6vw,21px);color:#ffe07a;animation:fadeUp .8s 2s both}
+.sbar{width:170px;height:4px;margin-top:22px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden;animation:fadeUp .6s 2s both}
+.sbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff3d7f);animation:fill 1.2s ease-in-out 2s forwards}
+@keyframes fill{to{width:100%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}}
+.wh{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="streaks" id="streaks"></div>
+  <div class="sl">
+    <div class="sbus" id="sbus"></div>
+    <div class="wm" aria-label="Grand Meridian"><span class="w w1" id="w1"></span><span class="w w2" id="w2"></span></div>
+    <svg class="swoosh" viewBox="0 0 380 22"><path d="M6 14 C120 2 260 2 374 12" fill="none" stroke="#f5b93a" stroke-width="3.5" stroke-linecap="round"/></svg>
+    <div class="city">MALAPPURAM</div>
+    <div class="tg">ടൂറിസ്റ്റ് ബസ് സർവീസ് · യാത്രകളുടെ രാജകീയ കൂട്ടുകാരൻ</div>
+    <div class="sbar"><i></i></div>
+  </div>
+</div>
+
+<!-- ===== app bar ===== -->
+<style>
+.appbar{position:fixed;top:0;left:0;right:0;z-index:60;padding-top:env(safe-area-inset-top,0px);background:rgba(6,19,46,.72);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid rgba(255,211,106,.16);color:#fff}
+.appbar .in{max-width:1180px;margin:0 auto;height:var(--topH);display:flex;align-items:center;gap:12px;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px))}
+.bmk{width:46px;height:46px;border-radius:15px;flex:0 0 auto;display:grid;place-items:center;background:linear-gradient(140deg,#ffd36a,#ef7d1a 60%,#e0137c);box-shadow:0 6px 18px rgba(239,125,26,.4);transition:transform .3s}
+.bmk:hover{transform:rotate(-6deg) scale(1.06)}
+.bmk svg{width:30px;height:30px}
+.ttl{flex:1;min-width:0;line-height:1.1}
+.ttl b{display:block;font-family:var(--en);font-weight:900;font-size:19px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl b i{font-family:"Fraunces",serif;font-weight:900;color:var(--gold2)}
+.ttl small{display:block;font-weight:600;font-size:12.5px;color:#b9c6e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);cursor:pointer;font-weight:700;font-size:14px;color:#fff;min-height:44px}
+.who i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--en);font-weight:800;background:var(--gold);color:var(--deep)}
+.demo{font-family:var(--en);font-weight:700;font-size:11px;padding:3px 8px;border-radius:99px;background:#ffefc2;color:#7a4b00}
+</style>
+<header class="appbar"><div class="in">
+  <div class="bmk" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="24" height="19" rx="4"/><path d="M4 15h24M9 9h14"/><circle cx="10" cy="26" r="2.4" fill="#fff"/><circle cx="22" cy="26" r="2.4" fill="#fff"/></svg></div>
+  <div class="ttl"><b>GRAND <i>Meridian</i></b><small>മലപ്പുറം · ടൂറിസ്റ്റ് ബസ് സർവീസ് <span class="demo" id="demoTag" hidden>DEMO</span></small></div>
+  <button class="who" id="whoBtn" data-act="go" data-v="panel"><i id="whoI">→</i><span id="whoT">ലോഗിൻ</span></button>
+</div></header>
+
+<!-- ===== shared UI ===== -->
+<style>
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:calc(var(--topH) + env(safe-area-inset-top,0px) + 16px) max(14px,env(safe-area-inset-right,0px)) calc(110px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.screen{display:none}
+.screen.on{display:block;animation:scrIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes scrIn{from{opacity:0;transform:translateY(14px)}}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;margin:26px 0 16px;color:#fff}
+.sh .t{display:flex;align-items:center;gap:14px}
+.num{width:52px;height:52px;flex:0 0 auto;border-radius:17px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 10px 20px color-mix(in srgb,var(--c) 35%,transparent),inset 0 -4px 0 rgba(0,0,0,.12);transform:rotate(-6deg)}
+.num svg{width:27px;height:27px}
+.sh h2{margin:0;font-weight:800;font-size:clamp(24px,3.2vw,34px);line-height:1.15}
+.sh h2 span{display:block;font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.sh p{margin:0;color:#b9c6e6;font-weight:600;max-width:52ch}
+.card{border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.pad{padding:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;font-weight:800;font-size:15.5px;transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn.pri{color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--blue)) 82%,#fff),var(--c,var(--blue)));box-shadow:0 6px 14px color-mix(in srgb,var(--c,var(--blue)) 35%,transparent),inset 0 -3px 0 rgba(0,0,0,.12)}
+.btn.pri:hover{transform:translateY(-2px)}
+.btn.gold{--c:#e39a12;color:#2b1700}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px;border-radius:12px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible,.chip:focus-visible,.who:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#e5ecff;padding:8px 15px;min-height:40px;border-radius:99px;cursor:pointer;font-weight:700;font-size:14.5px;transition:.2s;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--gold))}
+.chip[aria-pressed="true"]{background:var(--c,var(--gold));color:#fff;border-color:transparent;box-shadow:0 6px 14px color-mix(in srgb,var(--c,var(--gold)) 35%,transparent)}
+.chip[aria-pressed="true"] i{background:#fff}
+.card .chip{border-color:var(--line);background:#fff;color:var(--ink2)}
+.card .chip[aria-pressed="true"]{background:var(--c,var(--ink));color:#fff}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-weight:700;font-size:13px;background:color-mix(in srgb,var(--c) 13%,#fff);color:color-mix(in srgb,var(--c) 80%,#000)}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.plate{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:8px;background:#ffd400;border:2px solid #1b1b1b;font-family:var(--en);font-weight:800;font-size:15px;letter-spacing:.06em;color:#111;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.plate s{text-decoration:none;font-size:9px;line-height:1;padding:3px 3px;border-radius:4px;background:#1b3ea8;color:#fff;letter-spacing:0}
+.empty{padding:24px;text-align:center;border-radius:20px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);font-weight:700;color:#b9c6e6}
+.card .empty{background:var(--soft);border-color:#cfd6e6;color:var(--muted)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.muted{color:var(--muted)}
+label.f{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px;color:var(--ink2)}
+.f input,.f select,.f textarea{width:100%;min-height:46px;padding:10px 13px;border-radius:13px;border:1.5px solid var(--line);background:#fbfcff;font-size:16px;font-weight:600;color:var(--ink)}
+.f textarea{min-height:76px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold);background:#fff}
+.fg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.sp{flex:1}
+.money{font-family:var(--en);font-weight:800}
+.pos{color:#1e7a35}.neg{color:#c62828}
+</style>
+
+<main>
+
+<!-- ===== HOME ===== -->
+<style>
+.hero{position:relative;border-radius:30px;overflow:hidden;color:#fff;isolation:isolate;background:linear-gradient(180deg,#0b1d4a 0%,#12307a 55%,#1b3f91 100%);box-shadow:0 30px 60px rgba(0,0,0,.35);border:1px solid rgba(255,211,106,.22)}
+.hero .stars{position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.4px) 0 0/22px 22px}
+.hero .sun{position:absolute;right:8%;top:16%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#ffe7a3,#f5b93a 60%,transparent 62%);filter:blur(.3px);opacity:.9;z-index:-1;box-shadow:0 0 80px 20px rgba(245,185,58,.35)}
+.htxt{padding:30px 26px 0;position:relative;z-index:2}
+.htxt .k{font-weight:800;font-size:clamp(16px,2vw,20px);color:var(--gold2);margin:0}
+.brand{margin:6px 0 0;font-family:var(--en);font-weight:900;font-size:clamp(44px,8.6vw,104px);line-height:.92;letter-spacing:-.02em}
+.brand .l1{display:block;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.2)}
+.brand .l2{display:block;font-family:"Fraunces",serif;font-style:italic;font-weight:900;filter:drop-shadow(0 3px 0 rgba(120,60,0,.55)) drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.brand .l2 .ch{background:linear-gradient(100deg,#fff3c4 0%,#f5b93a 35%,#ff9a1a 55%,#fff3c4 70%,#f5b93a 100%);background-size:600% 100%;background-position:calc(var(--i)*-12%) 0;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em;animation:chIn .7s cubic-bezier(.2,.8,.2,1) both,shine2 6s linear infinite;animation-delay:calc(var(--i)*45ms),0s}
+@keyframes shine2{to{background-position:calc(var(--i)*-12% - 600%) 0}}
+.brand .ch{display:inline-block;animation:chIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*45ms)}
+.htxt .city2{font-family:var(--en);font-weight:700;letter-spacing:.5em;font-size:clamp(12px,1.6vw,16px);color:#cfdcf7;margin:12px 0 0}
+.scene{position:relative;height:clamp(160px,22vw,230px);margin-top:6px;overflow:hidden}
+.hills{position:absolute;left:0;bottom:46px;width:200%;height:120px;animation:pan 40s linear infinite;opacity:.9}
+.palms{position:absolute;left:0;bottom:44px;width:200%;height:130px;animation:pan 18s linear infinite}
+@keyframes pan{to{transform:translateX(-50%)}}
+.road{position:absolute;left:0;right:0;bottom:0;height:48px;background:#1b1f2e;border-top:3px solid #3a4160}
+.road::after{content:"";position:absolute;left:0;right:0;top:21px;height:4px;background:repeating-linear-gradient(90deg,#ffd36a 0 40px,transparent 40px 80px);animation:dash .6s linear infinite}
+@keyframes dash{to{background-position:-80px 0}}
+.convoy{position:absolute;inset:0}
+.cv{--b:clamp(190px,27vw,310px);position:absolute;bottom:13px;left:0;width:var(--b);animation:drive 20s linear infinite;animation-delay:var(--dl)}
+.cv .bd{animation:bob 1.1s ease-in-out infinite;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45))}
+.cv .bd::after{content:"";position:absolute;right:-60px;bottom:22%;width:70px;height:26px;background:linear-gradient(90deg,rgba(255,226,122,.55),transparent);clip-path:polygon(0 35%,100% 0,100% 100%,0 65%)}
+.cv .cvt{position:absolute;left:50%;top:-8px;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:99px;font-family:var(--en);font-weight:800;font-size:12px;color:#fff;background:var(--c);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+@keyframes drive{from{left:calc(-1.1 * var(--b))}to{left:calc(100% + 2.2 * var(--b))}}
+@keyframes bob{50%{transform:translateY(-2px)}}
+.kpi{border:0;text-align:left;cursor:pointer;color:inherit;font:inherit;transition:background .2s}
+.kpi:hover{background:#13296a}
+.kpi small{display:block;font-size:11.5px;color:var(--gold2);font-weight:700;margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.12);border-top:1px solid rgba(255,255,255,.14)}
+.kpi{background:#0c1f50;padding:14px 16px}
+.kpi b{display:block;font-family:var(--en);font-weight:900;font-size:clamp(24px,3.4vw,36px);line-height:1;color:var(--gold2)}
+.kpi span{font-weight:700;font-size:13.5px;color:#cfdcf7}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bc{padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.bc::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c)}
+.bc .bimg{margin:-2px -6px 0;height:86px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,#fff),#fff);border-radius:14px}
+.bc .bimg svg{width:200px;max-width:90%}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13.5px;padding:4px 10px;border-radius:99px}
+.st.on{background:#fff1e6;color:#b4520a}.st.free{background:#e7f7ec;color:#1e7a35}
+.bk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px 16px;align-items:start}
+.dbox{width:62px;border-radius:14px;overflow:hidden;text-align:center;background:#fff;border:1px solid var(--line);box-shadow:0 3px 0 #e3e8f1;grid-row:span 2}
+.dbox b{display:block;font-family:var(--en);font-weight:900;font-size:24px;line-height:1.1;padding-top:6px}
+.dbox span{display:block;font-weight:800;font-size:12px;padding:2px 0 6px;color:var(--muted)}
+.dbox i{display:block;font-style:normal;font-weight:800;font-size:11.5px;color:#fff;background:var(--c);padding:2px 0}
+.bk h4{margin:0;font-size:17px;font-weight:800;line-height:1.3}
+.bk .m{display:flex;flex-wrap:wrap;gap:6px 12px;font-weight:600;font-size:14px;color:var(--ink2)}
+.list{display:grid;gap:10px}
+.avr{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));margin-top:14px}
+.avc{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:1.5px solid var(--line);background:#fbfcff}
+.avc.ok{border-color:#9ad8ab;background:#effaf2}.avc.no{opacity:.75;background:#fdf1f1;border-color:#f3c3c3}
+.avc .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--c);flex:0 0 auto}
+.avc b{display:block;font-family:var(--en);font-weight:800;font-size:15px}
+.avc span{font-weight:700;font-size:13px;color:var(--ink2)}
+</style>
+<section class="screen on" id="s-home">
+  <div class="hero">
+    <div class="stars"></div><div class="sun"></div>
+    <div class="htxt">
+      <p class="k">സ്വാഗതം · ഓരോ യാത്രയും ഒരു ആഘോഷം</p>
+      <h1 class="brand" aria-label="Grand Meridian"><span class="l1" id="hb1"></span><span class="l2" id="hb2"></span></h1>
+      <p class="city2">MALAPPURAM</p>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg class="hills" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 120 L0 70 Q80 20 160 60 T320 50 T480 70 T600 60 L600 120Z M600 120 L600 60 Q680 20 760 60 T920 50 T1080 70 T1200 70 L1200 120Z" fill="#0d2a68"/></svg>
+      <svg class="palms" viewBox="0 0 1200 130" preserveAspectRatio="none" id="palms"></svg>
+      <div class="road"></div>
+      <div class="convoy" id="convoy"></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+
+  <div class="card pad avail" style="margin-top:18px">
+    <div class="row" style="margin-bottom:12px"><div class="num" style="--c:var(--teal,#0e9aa0);width:44px;height:44px;border-radius:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11l2 2 4-4"/></svg></div><div><h3 style="margin:0;font-size:21px;font-weight:800">ബസ് ലഭ്യത പരിശോധിക്കുക</h3><div class="muted" style="font-weight:600;font-size:14px">തീയതിയും ആളുകളുടെ എണ്ണവും നൽകിയാൽ ഫ്രീ ആയ ബസുകൾ കാണാം</div></div></div>
+    <div class="fg"><label class="f">തുടങ്ങുന്ന തീയതി<input type="date" id="avF"></label><label class="f">തിരിച്ചെത്തുന്ന തീയതി<input type="date" id="avT"></label><label class="f">ആളുകൾ<input type="number" inputmode="numeric" id="avN" placeholder="ഉദാ: 40"></label></div>
+    <div class="avr" id="avR"></div>
+  </div>
+
+  <div class="sh"><div class="t"><div class="num" style="--c:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h2><span>Upcoming trips</span>വരാനിരിക്കുന്ന ട്രിപ്പുകൾ</h2></div>
+  <button class="btn pri gold sm" data-act="go" data-v="cal">കലണ്ടർ കാണുക →</button></div>
+  <div class="list" id="upList"></div>
+
+  <div class="sh"><div class="t"><div class="num" style="--c:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 11h18"/><circle cx="7.5" cy="20" r="1.6"/><circle cx="16.5" cy="20" r="1.6"/></svg></div><h2><span>Our fleet</span>ഞങ്ങളുടെ ബസുകൾ</h2></div><p>ഇന്നത്തെ നില · ഓരോ ബസിൻ്റെയും അടുത്ത ബുക്കിംഗ്</p></div>
+  <div class="grid" id="fleetHome"></div>
+</section>
+
+<!-- ===== CALENDAR ===== -->
+<style>
+.calw{display:grid;gap:14px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.calw{grid-template-columns:minmax(0,1fr)}}
+.calh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.calh h3{margin:0;flex:1;font-size:21px;font-weight:800}
+.calh h3 small{font-family:var(--en);color:var(--muted);font-weight:700;margin-left:6px}
+.nav{width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;font-size:20px;font-weight:800;box-shadow:0 3px 0 #e3e8f1}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:12px}
+.cg .dh{text-align:center;font-weight:800;font-size:13px;color:var(--muted);padding:2px 0}
+.cd{position:relative;aspect-ratio:1/1.05;border-radius:13px;border:1px solid var(--line);background:#fbfcff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5px 2px 6px;transition:.15s}
+.cd:hover{border-color:var(--gold);transform:translateY(-1px)}
+.cd b{font-family:var(--en);font-weight:800;font-size:clamp(13px,1.8vw,17px)}
+.cd.o{opacity:.35}
+.cd.td{background:#fff7e0;border-color:var(--gold)}
+.cd.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.cd .bars{display:flex;gap:2px;width:80%;justify-content:center;flex-wrap:wrap}
+.cd .bars i{width:clamp(5px,1.1vw,10px);height:6px;border-radius:3px;background:var(--c)}
+.cd .full{position:absolute;top:4px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 14px;padding:0 16px 14px;font-weight:700;font-size:13px;color:var(--ink2)}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:12px;height:7px;border-radius:3px;background:var(--c)}
+.dayp h3{margin:0 0 2px;font-size:20px;font-weight:800}
+.fb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+</style>
+<section class="screen" id="s-cal">
+  <div class="sh"><div class="t"><div class="num" style="--c:var(--magenta)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 13h2M14 13h2M8 17h2"/></svg></div><h2><span>Booking calendar</span>ബുക്കിംഗ് കലണ്ടർ</h2></div><p>ഏത് ദിവസം ഏത് ബസിനാണ് ട്രിപ്പ് എന്ന് ഒറ്റനോട്ടത്തിൽ</p></div>
+  <div class="chips" id="calChips" style="margin-bottom:14px"></div>
+  <div class="calw">
+    <div class="card" id="calCard"></div>
+    <div class="card pad dayp" id="dayPanel"></div>
+  </div>
+</section>
+
+<!-- ===== FLEET ===== -->
+<style>
+.lut{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 18px;border-radius:20px;margin-bottom:14px;color:#fff;background:linear-gradient(120deg,rgba(255,211,106,.16),rgba(255,255,255,.05));border:1px solid rgba(255,211,106,.3)}
+.lut b{font-family:var(--en);font-weight:900;font-size:30px;color:var(--gold2);line-height:1}
+.lut span{font-weight:700;color:#cfdcf7}
+.lug{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.luc{position:relative;overflow:hidden;padding:16px;border-radius:24px;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 92%,#fff 0%),color-mix(in srgb,var(--c) 55%,#06132e));box-shadow:0 18px 36px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);animation:luIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*90ms)}
+@keyframes luIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.luc::after{content:"";position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+.luc .nm{font-family:var(--en);font-weight:900;font-size:13px;letter-spacing:.18em;color:var(--gold2)}
+.luc .pl2{margin:8px 0 10px}
+.luc .seat{display:flex;align-items:baseline;gap:8px}
+.luc .seat b{font-family:var(--en);font-weight:900;font-size:52px;line-height:.9}
+.luc .seat span{font-weight:800;font-size:17px}
+.smap{display:flex;gap:3px;align-items:center;margin-top:12px;padding:8px 10px 8px 8px;border-radius:14px 24px 24px 14px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.15);overflow:hidden}
+.smap .col{display:grid;grid-template-rows:repeat(2,7px) 5px repeat(2,7px);gap:2px}
+.smap .col.last{grid-template-rows:repeat(5,7px)}
+.smap i{width:7px;height:7px;border-radius:2px;background:rgba(255,255,255,.85)}
+.smap i.e{background:transparent}
+.smap .drv{margin-left:auto;width:12px;height:12px;border-radius:50%;border:2px solid var(--gold2)}
+.luc .dr{margin-top:10px;font-weight:700;font-size:14px;color:rgba(255,255,255,.85)}
+</style>
+<section class="screen" id="s-fleet">
+  <div class="sh"><div class="t"><div class="num" style="--c:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 11h18"/><circle cx="7.5" cy="20" r="1.6"/><circle cx="16.5" cy="20" r="1.6"/></svg></div><h2><span>Fleet</span>ബസുകളും ബുക്കിംഗുകളും</h2></div><p>ഓരോ ബസിൻ്റെയും വരാനിരിക്കുന്ന ബുക്കിംഗുകൾ</p></div>
+ <div id="lineup"></div>
+  <div class="sh" style="margin-top:22px"><div class="t"><h2 style="font-size:24px"><span>Schedule</span>ഓരോ ബസിൻ്റെയും ബുക്കിംഗുകൾ</h2></div></div>
+  <div class="grid" id="fleetFull" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))"></div>
+</section>
+
+<!-- ===== PANEL (login / driver / owner) ===== -->
+<style>
+.logw{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));max-width:900px;margin:0 auto}
+.lc{padding:24px;position:relative;overflow:hidden}
+.lc .ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 10px 20px color-mix(in srgb,var(--c) 30%,transparent);margin-bottom:12px}
+.lc .ic svg{width:30px;height:30px}
+.lc h3{margin:0;font-size:23px;font-weight:800}
+.lc p{margin:4px 0 16px;color:var(--muted);font-weight:600}
+.lc::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.err{color:#c62828;font-weight:700;font-size:14px;min-height:1.4em;margin:8px 0 0}
+.ph{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:18px;color:#fff;border-radius:26px;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 85%,#000),color-mix(in srgb,var(--c) 55%,#0a2259));box-shadow:0 20px 40px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15)}
+.ph .av{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.16);font-family:var(--en);font-weight:900;font-size:26px}
+.ph h3{margin:0;font-size:22px;font-weight:800;line-height:1.2}
+.ph small{font-weight:600;color:rgba(255,255,255,.8)}
+.ph .sp{flex:1 1 180px}.ph .bal{text-align:right}
+@media(max-width:560px){.ph .bal{flex:1 1 auto;text-align:left}}
+.ph .bal b{display:block;font-family:var(--en);font-weight:900;font-size:clamp(24px,4vw,34px);line-height:1;color:var(--gold2)}
+.ph .bal span{font-size:13px;font-weight:700;color:rgba(255,255,255,.8)}
+.subt{margin:16px 0}
+.kg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));margin-top:14px}
+.kc{padding:14px 16px}
+.kc span{display:block;font-weight:700;font-size:13.5px;color:var(--muted)}
+.kc b{display:block;font-family:var(--en);font-weight:900;font-size:26px;line-height:1.2}
+
+/* collection sheet (paper) */
+.paper{max-width:720px;margin:0 auto;background:#fdfdfb;color:#111;border-radius:10px;padding:22px clamp(14px,3vw,28px) 26px;box-shadow:0 2px 0 #e9e3d2,0 30px 60px rgba(0,0,0,.35);position:relative}
+.paper::before{content:"";position:absolute;inset:0;border-radius:10px;background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(47,95,179,.05) 31px 32px);pointer-events:none}
+.ph1{text-align:center;font-family:var(--en);line-height:1.05}
+.ph1 b{display:block;font-weight:900;font-size:clamp(26px,5vw,38px);letter-spacing:.01em}
+.ph1 i{display:block;font-style:normal;font-weight:800;font-size:clamp(17px,3vw,23px);margin-top:4px;letter-spacing:.04em}
+.ph1 u{display:inline-block;text-decoration:none;margin-top:8px;background:#111;color:#fff;font-weight:800;font-size:clamp(15px,2.6vw,20px);padding:4px 14px;letter-spacing:.03em}
+.sno{position:absolute;left:clamp(14px,3vw,28px);top:84px;font-family:var(--en);font-weight:600;font-size:clamp(22px,4vw,30px);color:#c62828}
+.pl{display:grid;gap:8px 14px;grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0 14px}
+.pl label{display:flex;align-items:flex-end;gap:8px;font-weight:800;font-size:14px;white-space:nowrap}
+.pl label.w{grid-column:1/-1}
+.pl input,.pl select,.pt input{flex:1;min-width:0;border:0;border-bottom:2px dotted #777;background:transparent;font-family:"Manjari",var(--en);font-size:18px;font-weight:700;color:#1f3a9a;padding:4px 4px 2px;min-height:38px}
+.pl input:focus,.pl select:focus,.pt input:focus{outline:none;border-bottom:2px solid var(--blue);background:#f3f7ff}
+.pl output{flex:1;border-bottom:2px dotted #777;font-family:var(--en);font-weight:700;font-size:18px;color:#1f3a9a;padding:4px;min-height:34px}
+.pt{width:100%;border-collapse:collapse;border:2px solid #111;margin-top:12px;background:rgba(255,255,255,.6)}
+.pt th,.pt td{border:1.5px solid #111;padding:0 10px;height:48px;text-align:left}
+.pt th{font-weight:800;font-size:15px;text-align:center}
+.pt td:first-child{font-weight:800;font-size:15.5px;width:52%}
+.pt td:nth-child(2){padding:0 6px}
+.pt td:last-child{width:58px;text-align:center;font-family:var(--en);color:#1f3a9a;font-weight:700}
+.pt input{width:100%;border-bottom:0;font-family:var(--en);font-size:20px;text-align:right}
+.pt .calc td:nth-child(2){font-family:var(--en);font-weight:800;font-size:20px;color:#1f3a9a;text-align:right;padding-right:10px;background:#f6f8ff}
+.pt .calc.big td{background:#fff5d8}
+.pt .calc.big td:nth-child(2){font-size:22px;color:#0a2259;background:#fff5d8}
+.pf{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+.pf label{display:flex;align-items:flex-end;gap:8px;font-weight:800;font-size:14px}
+.pf input{flex:1;min-width:0;border:0;border-bottom:2px dotted #777;background:transparent;font-size:17px;font-weight:700;color:#1f3a9a;min-height:38px}
+@media(max-width:520px){.pl,.pf{grid-template-columns:minmax(0,1fr)}.sno{position:static;display:block;text-align:center;margin-top:6px}}
+.qp{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.qp button{border:1px dashed #9aa7c6;background:#f3f6fd;border-radius:10px;padding:6px 10px;font-weight:700;font-size:13.5px;cursor:pointer;min-height:38px}
+.hint{font-weight:600;font-size:13px;color:var(--muted);margin:6px 0 0}
+
+/* trip & diesel lists */
+.tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 16px;cursor:pointer;transition:transform .15s}
+.tr:hover{transform:translateY(-2px)}
+.tr .m{display:flex;flex-wrap:wrap;gap:4px 12px;font-weight:600;font-size:13.5px;color:var(--ink2)}
+.tr h4{margin:0;font-size:16.5px;font-weight:800}
+.tr .r{text-align:right}
+.tr .r b{display:block;font-family:var(--en);font-weight:900;font-size:19px}
+.tr .r span{font-size:12px;font-weight:700;color:var(--muted)}
+.dz{display:grid;place-items:center;gap:6px;min-height:170px;border:2px dashed #b8c3dd;border-radius:18px;background:#f6f8fd;cursor:pointer;text-align:center;padding:16px;position:relative;overflow:hidden}
+.dz img{max-height:260px;border-radius:12px;box-shadow:var(--sh)}
+.dz input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.dz b{font-size:17px}
+.dg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.dc{overflow:hidden}
+.dc .im{height:150px;background:#eef1f8 center/cover no-repeat;display:grid;place-items:center;color:var(--muted);font-weight:700}
+.dc .im img{width:100%;height:100%;object-fit:cover}
+.dc .b{padding:12px 14px}
+.dc .b b{font-family:var(--en);font-weight:900;font-size:20px}
+.rep{display:grid;gap:12px}
+.rb{padding:16px}
+.rb .bar{height:12px;border-radius:6px;background:#eef1f8;overflow:hidden;display:flex;margin:10px 0 6px}
+.rb .bar i{display:block;height:100%}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px 14px;margin-top:8px}
+.rg div span{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.rg div b{font-family:var(--en);font-weight:800;font-size:17px}
+</style>
+<section class="screen" id="s-panel"><div id="panel"></div></section>
+
+</main>
+
+<!-- ===== tab bar, modal, toast ===== -->
+<style>
+.tabs{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 20px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;border-radius:24px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border:0;background:none;border-radius:18px;cursor:pointer;font-weight:700;font-size:12.5px;color:var(--ink2);transition:.25s;min-height:52px}
+.tabs svg{width:23px;height:23px;transition:transform .25s}
+.tabs button.on{color:#fff;background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 8px 18px color-mix(in srgb,var(--c) 40%,transparent)}
+.tabs button.on svg{transform:translateY(-1px) scale(1.08)}
+.mb{position:fixed;inset:0;z-index:150;background:rgba(3,10,28,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;animation:fi .25s both}
+@keyframes fi{from{opacity:0}}
+.md{width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:24px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
+.md.paperm{background:transparent;box-shadow:none}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.mh{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.mh h3{margin:0;flex:1;font-size:19px;font-weight:800}
+.mx{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:22px;line-height:1}
+.toast{position:fixed;z-index:180;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:12px 18px;border-radius:14px;background:#0a2259;color:#fff;font-weight:800;box-shadow:0 14px 30px rgba(0,0,0,.4);border:1px solid rgba(255,211,106,.4);max-width:calc(100% - 30px);animation:pop .3s both}
+.toast.bad{background:#8e1b1b}
+.ld{position:fixed;z-index:170;top:calc(var(--topH) + env(safe-area-inset-top,0px));left:0;right:0;height:3px;overflow:hidden}
+.ld i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#ffd23f,#ff3d7f);animation:ldm 1s ease-in-out infinite}
+@keyframes ldm{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@media print{.appbar,.tabs,.facets,.mh,.toast,main{display:none!important}.mb{position:static;background:none;padding:0}.md{max-height:none;box-shadow:none}body{background:#fff}}
+</style>
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <button data-act="go" data-v="home" style="--c:var(--blue)" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ഹോം</button>
+  <button data-act="go" data-v="cal" style="--c:var(--magenta)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>കലണ്ടർ</button>
+  <button data-act="go" data-v="fleet" style="--c:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 11h18"/><circle cx="7.5" cy="20" r="1.6"/><circle cx="16.5" cy="20" r="1.6"/></svg>ബസുകൾ</button>
+  <button data-act="go" data-v="panel" style="--c:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="tabPanel">ലോഗിൻ</span></button>
+</nav>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<div class="ld" id="ld" hidden><i></i></div>
+
+<script>
+{
+/* ================= config ================= */
+const API_URL = 'https://script.google.com/macros/s/AKfycbzJagynlttVUQXGnOuI1W6J--u5-B9QYfaXbwiKJhEeKh_4xUja4EyEAOuvBZZoULROsA/exec'; // only if this page is hosted outside Apps Script: paste the web-app /exec URL here
+
+const ML_M = ['ജനുവരി','ഫെബ്രുവരി','മാർച്ച്','ഏപ്രിൽ','മേയ്','ജൂൺ','ജൂലൈ','ഓഗസ്റ്റ്','സെപ്റ്റംബർ','ഒക്ടോബർ','നവംബർ','ഡിസംബർ'];
+const ML_D = ['ഞാ','തി','ചൊ','ബു','വ്യാ','വെ','ശ'];
+const ML_DF = ['ഞായർ','തിങ്കൾ','ചൊവ്വ','ബുധൻ','വ്യാഴം','വെള്ളി','ശനി'];
+const STAT = {Confirmed:['ഉറപ്പിച്ചു','#2e9e48'],Tentative:['താൽക്കാലികം','#ef7d1a'],Completed:['പൂർത്തിയായി','#2f5fb3'],Cancelled:['റദ്ദാക്കി','#e53935']};
+/* Grand Meridian fleet: bus number + seat capacity */
+const FLEET = [
+  {BusNo:'KL02BG2424', Seats:49, Driver:'SADATH', Color:'#2f5fb3'},
+  {BusNo:'KL17Q3533',  Seats:49, Driver:'BABU', Color:'#2e9e48'},
+  {BusNo:'KL40L7226',  Seats:49, Driver:'SHOWKATH', Color:'#ef7d1a'},
+  {BusNo:'KL17Z2672',  Seats:34, Driver:'', Color:'#6b3fa0'}
+];
+const PALETTE = ['#2f5fb3','#2e9e48','#ef7d1a','#6b3fa0','#0e9aa0','#e0137c'];
+
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const x = Number(String(v ?? '').replace(/[^\d.-]/g, '')); return isFinite(x) ? x : 0; };
+const inr = v => (num(v) < 0 ? '-₹' : '₹') + Math.abs(num(v)).toLocaleString('en-IN');
+const pad = x => String(x).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const pd = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+const today = () => ymd(new Date());
+const addD = (s, k) => { const d = pd(s); d.setDate(d.getDate() + k); return ymd(d); };
+const fmtD = s => { if (!s) return ''; const d = pd(s); return `${d.getDate()} ${ML_M[d.getMonth()]} ${d.getFullYear()}`; };
+const shortD = s => { const d = pd(s); return `${d.getDate()} ${ML_M[d.getMonth()].slice(0, 4)}`; };
+const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const phone10 = p => String(p || '').replace(/\D/g, '').slice(-10);
+const safeImg = u => /^data:image\//.test(u || '') || /^https:\/\//.test(u || '') ? u : '';
+const plate = no => { const m = String(no).match(/^([A-Z]{2})(\d{1,2})([A-Z]{0,3})(\d{1,4})$/); return `<span class="plate"><s>IND</s>${esc(m ? `${m[1]} ${m[2]} ${m[3]} ${m[4]}`.replace(/\s+/g, ' ') : no)}</span>`; };
+const busOf = no => S.buses.find(b => b.BusNo === no) || {BusNo: no, Color: '#888'};
+const colOf = no => busOf(no).Color || PALETTE[S.buses.findIndex(b => b.BusNo === no) % PALETTE.length] || '#888';
+const daysOf = b => { const out = []; let d = b.FromDate; const end = b.ToDate || b.FromDate; for (let i = 0; i < 62 && d <= end; i++) { out.push(d); d = addD(d, 1); } return out; };
+const active = b => b.Status !== 'Cancelled';
+
+const spaced = no => { const m = String(no || '').match(/^([A-Z]{2})(\d{1,2})([A-Z]{0,3})(\d{1,4})$/); return m ? [m[1], m[2], m[3], m[4]].filter(Boolean).join(' ') : String(no || ''); };
+function busSVG(c, id, no) {
+  const lbl = no ? esc(spaced(no)) : 'MALAPPURAM';
+  return `<svg viewBox="0 0 270 112" aria-hidden="true"><defs><linearGradient id="bb${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6f3"/></linearGradient><linearGradient id="gw${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#28407c"/><stop offset="1" stop-color="#0d1b3d"/></linearGradient></defs>
+  <rect x="6" y="8" width="246" height="80" rx="16" fill="url(#bb${id})" stroke="#0d1b3d" stroke-opacity=".25"/>
+  <path d="M232 10 h6 a14 14 0 0 1 14 14 v34 h-20z" fill="url(#gw${id})"/>
+  <rect x="40" y="10.5" width="180" height="8" rx="2" fill="#0d1b3d"/><text x="130" y="16.8" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="6.2" fill="#ffb02e" letter-spacing=".6">GRAND MERIDIAN · ${lbl}</text>
+  ${[0,1,2,3,4,5].map(i => `<rect x="${18 + i * 35}" y="20" width="30" height="27" rx="5" fill="url(#gw${id})"/><rect x="${21 + i * 35}" y="22" width="9" height="23" rx="3" fill="#fff" opacity=".13"/>`).join('')}
+  <rect x="226" y="52" width="2" height="30" fill="#0d1b3d" opacity=".25"/>
+  <path d="M6 62 H252 V74 H6z" fill="${c}"/><path d="M6 74 C70 66 150 86 252 70 V80 H6z" fill="#f5b93a"/>
+  <text x="20" y="59" font-family="Outfit,sans-serif" font-weight="900" font-size="10.5" fill="#0d1b3d" letter-spacing=".6">GRAND MERIDIAN</text>
+  ${no ? `<rect x="143" y="50.5" width="76" height="11" rx="2" fill="#ffd400" stroke="#111" stroke-width="1"/><text x="181" y="58.8" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="8" fill="#111" letter-spacing=".4">${lbl}</text>` : ''}
+  <rect x="244" y="66" width="8" height="7" rx="2" fill="#ffe27a"/><rect x="6" y="66" width="5" height="7" rx="2" fill="#ff5252"/>
+  <rect x="16" y="86" width="232" height="5" rx="2" fill="#0d1b3d" opacity=".35"/>
+  ${[62, 200].map(x => `<g><circle cx="${x}" cy="90" r="17" fill="#141a2b"/><g class="wh"><circle cx="${x}" cy="90" r="9" fill="#c9d1e3"/><path d="M${x - 9} 90h18M${x} 81v18" stroke="#5b6580" stroke-width="2.4"/></g><circle cx="${x}" cy="90" r="3" fill="#141a2b"/></g>`).join('')}
+  </svg>`;
+}
+
+/* ================= state ================= */
+const S = {
+  auth: load('gm_auth'), me: {role: 'public'}, buses: FLEET.map(b => ({...b, Phone: ''})), bookings: [], trips: [], diesel: [],
+  demo: false, view: 'home', calM: (() => { const d = new Date(); return [d.getFullYear(), d.getMonth()]; })(),
+  calSel: today(), calBus: 'all', dSub: 'trip', oSub: 'book', bFilter: 'up', bBus: 'all', tBus: 'all', rMonth: 'all',
+  draft: null, img: null
+};
+
+/* ================= demo store (used only when not connected to the Sheet) ================= */
+
+
+/* ================= trip maths (same as the Sheet backend) ================= */
+function lastTrip(bus, trips) { return trips.filter(t => t.BusNo === bus).sort((a, b) => String(a.TripDate + a.CreatedAt).localeCompare(String(b.TripDate + b.CreatedAt))).pop(); }
+function calcTrip(x, trips) {
+  const t = {...x};
+  ['KmStart','KmClose','Rent','DriverBatha','CleanerBatha','Diesel1','Diesel2','Diesel3','Bills','OtherExpenses'].forEach(k => t[k] = num(x[k]));
+  const last = lastTrip(x.BusNo, trips || S.trips);
+  t.PrevBalance = x.PrevBalance === '' || x.PrevBalance == null ? (last ? num(last.GrandBalance) : 0) : num(x.PrevBalance);
+  t.TotalKm = t.KmClose > t.KmStart ? t.KmClose - t.KmStart : 0;
+  t.TotalExpense = t.DriverBatha + t.CleanerBatha + t.Diesel1 + t.Diesel2 + t.Diesel3;
+  t.Balance = t.Rent - t.TotalExpense;
+  t.TripBalance = t.Balance;
+  t.BalanceAfter = t.PrevBalance + t.TripBalance;
+  t.GrandBalance = t.BalanceAfter - t.Bills - t.OtherExpenses;
+  return t;
+}
+
+/* ================= API ================= */
+function call(action, data) {
+  const req = {action, data: data || {}, auth: S.auth};
+  $('#ld').hidden = false;
+  let p;
+  if (window.google && google.script && google.script.run) {
+    p = new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej).api(req));
+  } else if (API_URL) {
+    p = fetch(API_URL, {method:'POST', body: JSON.stringify(req)}).then(r => r.json());
+  } else if (typeof Demo !== 'undefined') {
+    S.demo = true;
+    p = new Promise((res, rej) => setTimeout(() => { try { res(Demo.run(req)); } catch (e) { rej(e); } }, 280));
+  } else {
+    p = Promise.reject(new Error('Google Sheet-മായി കണക്റ്റ് ചെയ്തിട്ടില്ല'));
+  }
+  return p.finally(() => { $('#ld').hidden = true; });
+}
+function mergeFleet(list) {
+  const norm = v => String(v || '').replace(/\s+/g, '').toUpperCase();
+  const got = (list || []).filter(b => b && b.BusNo).map(b => ({...b, BusNo: norm(b.BusNo)}));
+  const out = FLEET.map(f => { const g = got.find(b => b.BusNo === f.BusNo) || {}; return {...f, ...g, Seats: num(g.Seats) || f.Seats, Driver: g.Driver || f.Driver, Color: g.Color || f.Color, Phone: g.Phone || ''}; });
+  got.filter(b => !FLEET.some(f => f.BusNo === b.BusNo)).forEach(b => out.push(b));
+  return out;
+}
+function apply(r) {
+  if (!r || !r.ok) return r;
+  S.me = r.me; S.buses = mergeFleet(r.buses); S.bookings = r.bookings || []; S.trips = r.trips || []; S.diesel = r.diesel || [];
+  render();
+  return r;
+}
+function act(action, data, okMsg) {
+  return call(action, data).then(r => {
+    if (r && r.ok) { apply(r); if (okMsg) toast(okMsg); }
+    else if (!(r && r.conflict)) toast((r && r.error) || 'എന്തോ പിശക് സംഭവിച്ചു', true);
+    return r;
+  }).catch(e => { toast(e.message || 'കണക്ഷൻ പിശക്', true); return null; });
+}
+
+/* ================= UI bits ================= */
+function toast(msg, bad) {
+  const el = document.createElement('div'); el.className = 'toast' + (bad ? ' bad' : ''); el.textContent = msg;
+  $('#toastRoot').replaceChildren(el); setTimeout(() => el.remove(), 3200);
+}
+function modal(title, body, cls) {
+  $('#modalRoot').innerHTML = `<div class="mb" data-act="mclose" data-self="1"><div class="md ${cls || ''}" role="dialog" aria-modal="true" aria-label="${esc(title)}">${title ? `<div class="mh"><h3>${esc(title)}</h3><button class="mx" data-act="mclose" aria-label="Close">×</button></div>` : ''}<div>${body}</div></div></div>`;
+}
+function closeModal() { $('#modalRoot').innerHTML = ''; }
+function ask(title, msg, yesLabel, color) {
+  return new Promise(res => {
+    modal(title, `<div class="pad"><p style="margin:0 0 16px;font-weight:600">${msg}</p><div class="row"><span class="sp"></span><button class="btn ghost" id="qNo">വേണ്ട</button><button class="btn pri" style="--c:${color || 'var(--red)'}" id="qYes">${esc(yesLabel)}</button></div></div>`);
+    $('#qNo').onclick = () => { closeModal(); res(false); };
+    $('#qYes').onclick = () => { closeModal(); res(true); };
+  });
+}
+const statusTag = s => { const v = STAT[s] || STAT.Confirmed; return `<span class="tag" style="--c:${v[1]}">${v[0]}</span>`; };
+
+function bookingCard(b, opts) {
+  opts = opts || {};
+  const d = pd(b.FromDate), c = colOf(b.BusNo), multi = b.ToDate && b.ToDate !== b.FromDate;
+  const n = multi ? daysOf(b).length : 1;
+  const ownerV = S.me.role === 'owner';
+  const due = num(b.Rent) - num(b.Advance);
+  return `<div class="card bk" style="--c:${c}">
+    <div class="dbox"><i>${ML_D[d.getDay()]}</i><b>${d.getDate()}</b><span>${ML_M[d.getMonth()].slice(0, 4)}</span></div>
+    <div class="row" style="gap:8px">${plate(b.BusNo)}${statusTag(b.Status)}${multi ? `<span class="tag" style="--c:#0e9aa0">${n} ദിവസം · ${shortD(b.ToDate)} വരെ</span>` : ''}</div>
+    <div>
+      <h4>${esc(b.PickupLocation || '—')} → ${esc(b.Destination || '—')}</h4>
+      <div class="m">
+        ${b.PartyName ? `<span>👤 ${esc(b.PartyName)}</span>` : ''}
+        ${b.Phone ? `<span>📞 <a href="tel:${esc(phone10(b.Phone))}">${esc(b.Phone)}</a></span>` : ''}
+        ${ownerV && num(b.Rent) ? `<span>വാടക <b class="money">${inr(b.Rent)}</b></span><span>അഡ്വാൻസ് <b class="money">${inr(b.Advance)}</b></span><span>ബാക്കി <b class="money ${due > 0 ? 'neg' : 'pos'}">${inr(due)}</b></span>` : ''}
+        ${b.Notes ? `<span>📝 ${esc(b.Notes)}</span>` : ''}
+      </div>
+      ${opts.edit ? `<div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="editBk" data-id="${esc(b.ID)}">✎ തിരുത്തുക</button>
+        ${b.Status !== 'Completed' ? `<button class="btn ghost sm" data-act="bkStatus" data-id="${esc(b.ID)}" data-s="Completed">✓ പൂർത്തിയായി</button>` : ''}
+        ${b.Status !== 'Cancelled' ? `<button class="btn ghost sm" data-act="bkStatus" data-id="${esc(b.ID)}" data-s="Cancelled">റദ്ദാക്കുക</button>` : ''}
+        <button class="btn ghost sm" style="color:#c62828" data-act="delBk" data-id="${esc(b.ID)}">ഡിലീറ്റ്</button></div>` : ''}
+    </div></div>`;
+}
+
+/* ================= render ================= */
+function render() {
+  $('#demoTag').hidden = !S.demo;
+  const r = S.me.role;
+  $('#tabPanel').textContent = r === 'owner' ? 'ഓണർ' : r === 'driver' ? 'എൻ്റെ കണക്ക്' : 'ലോഗിൻ';
+  $('#whoT').textContent = r === 'owner' ? 'ഓണർ' : r === 'driver' ? (S.me.name || 'ഡ്രൈവർ') : 'ലോഗിൻ';
+  $('#whoI').textContent = r === 'owner' ? 'O' : r === 'driver' ? (S.me.name || 'D')[0] : '→';
+  renderHome(); renderCal(); renderFleet(); renderPanel();
+}
+
+function upcoming(bus) {
+  const t = today();
+  return S.bookings.filter(b => active(b) && b.Status !== 'Completed' && (b.ToDate || b.FromDate) >= t && (!bus || b.BusNo === bus))
+    .sort((a, b) => a.FromDate.localeCompare(b.FromDate));
+}
+function onRoad(bus, day) { day = day || today(); return S.bookings.find(b => active(b) && b.BusNo === bus && b.FromDate <= day && (b.ToDate || b.FromDate) >= day); }
+
+function renderHome() {
+  const t = today(), ym = t.slice(0, 7);
+  const seats = S.buses.reduce((a, b) => a + num(b.Seats), 0);
+  const monthBk = S.bookings.filter(b => active(b) && (b.FromDate.slice(0, 7) === ym || (b.ToDate || '').slice(0, 7) === ym)).length;
+  const runToday = S.buses.filter(b => onRoad(b.BusNo)).length;
+  $('#kpis').innerHTML = [[S.buses.length, 'ബസുകൾ', 'fleet', 'ബസുകൾ കാണുക →'], [seats, 'ആകെ സീറ്റുകൾ', 'fleet', 'സീറ്റ് വിവരം →'], [monthBk, 'ഈ മാസം ബുക്കിംഗ്', 'cal', 'കലണ്ടർ →'], [runToday, 'ഇന്ന് ട്രിപ്പിൽ', 'cal', 'ഇന്നത്തെ നില →']]
+    .map(k => `<button class="kpi" data-act="go" data-v="${k[2]}"><b>${k[0]}</b><span>${k[1]}</span><small>${k[3]}</small></button>`).join('');
+  const sig = S.buses.map(b => b.BusNo + b.Seats + b.Color).join('|');
+  if ($('#convoy').dataset.sig !== sig) {
+    $('#convoy').dataset.sig = sig;
+    const list = S.buses.length ? S.buses : [{BusNo: '', Seats: '', Color: '#e0137c'}];
+    $('#convoy').innerHTML = list.map((b, i) => `<div class="cv" style="--dl:${-i * 20 / list.length}s;--c:${colOf(b.BusNo)}"><div class="bd">${b.Seats ? `<span class="cvt">${esc(b.Seats)} സീറ്റ്</span>` : ''}${busSVG(colOf(b.BusNo), 'cv' + i, b.BusNo)}</div></div>`).join('');
+  }
+  renderAvail();
+  const up = upcoming().slice(0, 6);
+  $('#upList').innerHTML = up.length ? up.map(b => bookingCard(b)).join('') : '<div class="empty">വരാനിരിക്കുന്ന ബുക്കിംഗുകൾ ഇല്ല</div>';
+  $('#fleetHome').innerHTML = S.buses.map((b, i) => {
+    const on = onRoad(b.BusNo), nx = upcoming(b.BusNo).find(k => k.FromDate > t);
+    return `<div class="card bc" style="--c:${colOf(b.BusNo)}">
+      <div class="bimg">${busSVG(colOf(b.BusNo), 'h' + i, b.BusNo)}</div>
+      <div class="row">${plate(b.BusNo)}<span class="sp"></span>${on ? '<span class="st on">● ഇന്ന് ട്രിപ്പിൽ</span>' : '<span class="st free">● ഇന്ന് ഫ്രീ</span>'}</div>
+      <div class="row" style="font-weight:700;color:var(--ink2);font-size:14.5px"><span>🪑 ${esc(b.Seats)} സീറ്റ്</span><span>🧑‍✈️ ${esc(b.Driver || '—')}</span></div>
+      <div style="font-weight:700;font-size:14px;color:var(--muted)">${on ? `ഇപ്പോൾ: ${esc(on.Destination || '')}` : nx ? `അടുത്തത്: <b style="color:var(--ink)">${shortD(nx.FromDate)} · ${esc(nx.Destination || '')}</b>` : 'അടുത്ത ബുക്കിംഗ് ഇല്ല'}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderAvail() {
+  const fI = $('#avF'), tI = $('#avT'), nI = $('#avN');
+  if (!fI.value) fI.value = today();
+  if (!tI.value || tI.value < fI.value) tI.value = fI.value;
+  const from = fI.value, to = tI.value, need = num(nI.value);
+  $('#avR').innerHTML = S.buses.map(b => {
+    const clash = S.bookings.find(k => active(k) && k.BusNo === b.BusNo && k.FromDate <= to && (k.ToDate || k.FromDate) >= from);
+    const small = need && num(b.Seats) < need;
+    const ok = !clash && !small;
+    return `<div class="avc ${ok ? 'ok' : 'no'}" style="--c:${colOf(b.BusNo)}"><div class="ic">${ok ? '✓' : '✕'}</div><div><b>${esc(spaced(b.BusNo))}</b><span>${esc(b.Seats)} സീറ്റ് · ${clash ? `ബുക്ക്ഡ് (${shortD(clash.FromDate)})` : small ? 'സീറ്റ് കുറവ്' : 'ലഭ്യമാണ്'}</span></div></div>`;
+  }).join('');
+}
+['avF', 'avT', 'avN'].forEach(id => document.getElementById(id).addEventListener('input', renderAvail));
+
+function renderCal() {
+  const [y, m] = S.calM;
+  const first = new Date(y, m, 1), start = new Date(y, m, 1 - first.getDay());
+  const map = {};
+  S.bookings.filter(b => active(b) && (S.calBus === 'all' || b.BusNo === S.calBus)).forEach(b => daysOf(b).forEach(d => (map[d] = map[d] || []).push(b)));
+  $('#calChips').innerHTML = `<button class="chip" data-act="calBus" data-v="all" aria-pressed="${S.calBus === 'all'}">എല്ലാ ബസും</button>` +
+    S.buses.map(b => `<button class="chip" style="--c:${colOf(b.BusNo)}" data-act="calBus" data-v="${esc(b.BusNo)}" aria-pressed="${S.calBus === b.BusNo}"><i></i>${esc(b.BusNo)}</button>`).join('');
+  let cells = ML_D.map(d => `<div class="dh">${d}</div>`).join('');
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const k = ymd(d), list = map[k] || [], buses = [...new Set(list.map(b => b.BusNo))];
+    if (i >= 35 && d.getMonth() !== m) break;
+    cells += `<button class="cd${d.getMonth() !== m ? ' o' : ''}${k === today() ? ' td' : ''}${k === S.calSel ? ' sel' : ''}" data-act="calDay" data-v="${k}" aria-label="${fmtD(k)}, ${buses.length} ബസ് ബുക്ക്ഡ്">
+      <b>${d.getDate()}</b><span class="bars">${buses.map(no => `<i style="--c:${colOf(no)}"></i>`).join('')}</span>${S.calBus === 'all' && buses.length >= S.buses.length && S.buses.length ? '<span class="full"></span>' : ''}</button>`;
+  }
+  $('#calCard').innerHTML = `<div class="calh"><button class="nav" data-act="calNav" data-v="-1" aria-label="Previous month">‹</button><h3>${ML_M[m]} <small>${y}</small></h3><button class="btn ghost sm" data-act="calNav" data-v="0">ഇന്ന്</button><button class="nav" data-act="calNav" data-v="1" aria-label="Next month">›</button></div>
+    <div class="cg">${cells}</div>
+    <div class="leg">${S.buses.map(b => `<span style="--c:${colOf(b.BusNo)}"><i></i>${esc(b.BusNo)}</span>`).join('')}<span><i style="--c:var(--red);width:8px;height:8px;border-radius:50%"></i>എല്ലാം ബുക്ക്ഡ്</span></div>`;
+  const sel = (map[S.calSel] || []).filter((b, i, a) => a.indexOf(b) === i);
+  const busy = new Set(S.bookings.filter(b => active(b) && daysOf(b).includes(S.calSel)).map(b => b.BusNo));
+  const free = S.buses.filter(b => !busy.has(b.BusNo));
+  $('#dayPanel').innerHTML = `<h3>${fmtD(S.calSel)}</h3><div class="muted" style="font-weight:700">${ML_DF[pd(S.calSel).getDay()]}ആഴ്ച · ${sel.length} ബുക്കിംഗ്</div>
+    <div style="margin-top:10px;font-weight:800;font-size:14px">ഫ്രീ ആയ ബസുകൾ</div>
+    <div class="fb">${free.length ? free.map(b => plate(b.BusNo)).join('') : '<span class="muted" style="font-weight:700">എല്ലാ ബസും ബുക്ക്ഡ് ആണ്</span>'}</div>
+    <div class="list" style="margin-top:14px">${sel.length ? sel.map(b => bookingCard(b, {edit: S.me.role === 'owner'})).join('') : '<div class="empty">ഈ ദിവസം ബുക്കിംഗ് ഇല്ല</div>'}</div>
+    ${S.me.role === 'owner' ? `<button class="btn pri gold wide" style="margin-top:14px" data-act="newBkOn" data-v="${S.calSel}">＋ ഈ തീയതിയിൽ ബുക്കിംഗ് ചേർക്കുക</button>` : ''}`;
+}
+
+function seatMap(n) {
+  n = Math.max(0, Math.min(80, num(n)));
+  const back = n >= 5 ? 5 : n, rows = Math.max(0, Math.ceil((n - back) / 4));
+  let left = n - back, cols = '<div class="col last">' + Array.from({length: 5}, (_, i) => `<i${i < back ? '' : ' class="e"'}></i>`).join('') + '</div>';
+  for (let r = 0; r < rows; r++) { const k = Math.min(4, left); left -= k; cols += '<div class="col">' + [0, 1, 'a', 2, 3].map(x => x === 'a' ? '<i class="e"></i>' : `<i${x < k ? '' : ' class="e"'}></i>`).join('') + '</div>'; }
+  return `<div class="smap" aria-label="${n} seats">${cols}<span class="drv" title="Driver"></span></div>`;
+}
+function renderFleet() {
+  const own = S.me.role === 'owner';
+  const total = S.buses.reduce((a, b) => a + num(b.Seats), 0);
+  $('#lineup').innerHTML = `<div class="lut"><b>${S.buses.length}</b><span>ബസുകൾ</span><b>${total}</b><span>ആകെ സീറ്റുകൾ</span><span class="sp"></span><span style="color:var(--gold2)">GRAND MERIDIAN · MALAPPURAM</span></div>
+  <div class="lug">${S.buses.map((b, i) => `<div class="luc" style="--c:${colOf(b.BusNo)};--i:${i}">
+    <div class="nm">GRAND MERIDIAN</div><div class="pl2">${plate(b.BusNo)}</div>
+    <div class="seat"><b>${esc(b.Seats)}</b><span>സീറ്റ്</span></div>
+    ${seatMap(b.Seats)}
+    <div class="dr">🧑‍✈️ ${esc(b.Driver || 'ഡ്രൈവർ')} ${onRoad(b.BusNo) ? '· ഇന്ന് ട്രിപ്പിൽ' : '· ഇന്ന് ഫ്രീ'}</div></div>`).join('')}</div>`;
+  $('#fleetFull').innerHTML = S.buses.map((b, i) => {
+    const up = upcoming(b.BusNo).slice(0, 5), tr = S.trips.filter(t => t.BusNo === b.BusNo), last = lastTrip(b.BusNo, S.trips);
+    const ym = today().slice(0, 7), daysBooked = new Set(S.bookings.filter(k => active(k) && k.BusNo === b.BusNo).flatMap(daysOf).filter(d => d.slice(0, 7) === ym)).size;
+    return `<div class="card bc" style="--c:${colOf(b.BusNo)}">
+      <div class="bimg" style="height:110px">${busSVG(colOf(b.BusNo), 'f' + i, b.BusNo)}</div>
+      <div class="row">${plate(b.BusNo)}<span class="sp"></span><span class="tag" style="--c:${colOf(b.BusNo)}">${esc(b.Seats)} സീറ്റ്</span></div>
+      <div class="row" style="font-weight:700;color:var(--ink2)"><span>🧑‍✈️ ${esc(b.Driver || 'ഡ്രൈവർ')}</span>${b.Phone ? `<span>📞 <a href="tel:${esc(b.Phone)}">${esc(b.Phone)}</a></span>` : ''}<span>📅 ഈ മാസം ${daysBooked} ദിവസം ബുക്ക്ഡ്</span></div>
+      ${own || S.me.bus === b.BusNo ? `<div class="rg"><div><span>ട്രിപ്പുകൾ</span><b>${tr.length}</b></div><div><span>ആകെ കി.മീ</span><b>${tr.reduce((a, t) => a + num(t.TotalKm), 0).toLocaleString('en-IN')}</b></div><div><span>ആകെ ബാലൻസ്</span><b>${inr(last ? last.GrandBalance : 0)}</b></div></div>` : ''}
+      <div style="font-weight:800;margin-top:4px">വരാനിരിക്കുന്നവ</div>
+      <div class="list">${up.length ? up.map(k => `<div class="row" style="padding:8px 10px;border-radius:12px;background:var(--soft);font-weight:700;font-size:14px"><span class="money" style="min-width:64px">${shortD(k.FromDate)}</span><span class="sp">${esc(k.PickupLocation || '')} → ${esc(k.Destination || '')}</span>${statusTag(k.Status)}</div>`).join('') : '<div class="empty" style="padding:14px">ബുക്കിംഗ് ഇല്ല</div>'}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- panel ---------- */
+function renderPanel() {
+  const r = S.me.role;
+  if (r === 'driver') return renderDriver();
+  if (r === 'owner') return renderOwner();
+  $('#panel').innerHTML = `
+  <div class="card pad avail" style="margin-top:18px">
+    <div class="row" style="margin-bottom:12px"><div class="num" style="--c:var(--teal,#0e9aa0);width:44px;height:44px;border-radius:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11l2 2 4-4"/></svg></div><div><h3 style="margin:0;font-size:21px;font-weight:800">ബസ് ലഭ്യത പരിശോധിക്കുക</h3><div class="muted" style="font-weight:600;font-size:14px">തീയതിയും ആളുകളുടെ എണ്ണവും നൽകിയാൽ ഫ്രീ ആയ ബസുകൾ കാണാം</div></div></div>
+    <div class="fg"><label class="f">തുടങ്ങുന്ന തീയതി<input type="date" id="avF"></label><label class="f">തിരിച്ചെത്തുന്ന തീയതി<input type="date" id="avT"></label><label class="f">ആളുകൾ<input type="number" inputmode="numeric" id="avN" placeholder="ഉദാ: 40"></label></div>
+    <div class="avr" id="avR"></div>
+  </div>
+
+  <div class="sh"><div class="t"><div class="num" style="--c:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h2><span>Sign in</span>ലോഗിൻ ചെയ്യുക</h2></div><p>ഡ്രൈവർമാർ ഫോൺ നമ്പർ ഉപയോഗിച്ച്, ഓണർ പാസ്‌വേഡ് ഉപയോഗിച്ച്</p></div>
+  <div class="logw">
+    <form class="card lc" style="--c:var(--blue)" id="fDriver">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M4.5 15.5l5.4-2.2M19.5 15.5l-5.4-2.2"/></svg></div>
+      <h3>ഡ്രൈവർ ലോഗിൻ</h3><p>ബസിൽ രജിസ്റ്റർ ചെയ്ത ഫോൺ നമ്പർ നൽകുക</p>
+      <label class="f">ഫോൺ നമ്പർ<input type="tel" inputmode="numeric" id="lPhone" autocomplete="tel" placeholder="10 അക്ക നമ്പർ" maxlength="14" required></label>
+      <button class="btn pri wide" style="margin-top:14px">ലോഗിൻ →</button><div class="err" id="eDriver"></div>
+    </form>
+    <form class="card lc" style="--c:var(--orange)" id="fOwner">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg></div>
+      <h3>ഓണർ ലോഗിൻ</h3><p>ബുക്കിംഗ്, കണക്കുകൾ, റിപ്പോർട്ട് എല്ലാം</p>
+      <label class="f">പാസ്‌വേഡ്<input type="password" inputmode="numeric" id="lPass" autocomplete="current-password" required></label>
+      <button class="btn pri wide" style="margin-top:14px">ലോഗിൻ →</button><div class="err" id="eOwner"></div>
+    </form>
+  </div>`;
+}
+
+function panelHead(c, av, title, sub, balLabel, bal) {
+  return `<div class="ph" style="--c:${c}"><div class="av">${esc(av)}</div><div class="sp"><h3>${title}</h3><small>${sub}</small></div>
+  <div class="bal"><span>${balLabel}</span><b>${inr(bal)}</b></div><button class="btn ghost sm" data-act="logout">ലോഗൗട്ട്</button></div>`;
+}
+
+function renderDriver() {
+  const bus = S.me.bus, c = colOf(bus), last = lastTrip(bus, S.trips);
+  const subs = [['trip', 'പുതിയ കണക്ക്'], ['diesel', 'ഡീസൽ ബിൽ'], ['trips', 'എൻ്റെ ട്രിപ്പുകൾ'], ['book', 'ബുക്കിംഗുകൾ']];
+  let body = '';
+  if (S.dSub === 'trip') body = tripForm(bus);
+  if (S.dSub === 'diesel') body = dieselForm(bus) + `<div class="sh" style="margin-top:22px"><div class="t"><h2 style="font-size:22px"><span>Uploaded</span>അപ്‌ലോഡ് ചെയ്ത ബില്ലുകൾ</h2></div></div>` + dieselGrid(S.diesel);
+  if (S.dSub === 'trips') body = tripList(S.trips);
+  if (S.dSub === 'book') { const up = upcoming(bus); body = `<div class="list">${up.length ? up.map(b => bookingCard(b)).join('') : '<div class="empty">ഈ ബസിന് വരാനിരിക്കുന്ന ബുക്കിംഗ് ഇല്ല</div>'}</div>`; }
+  $('#panel').innerHTML = panelHead(c, (S.me.name || 'D')[0], `${esc(S.me.name || 'ഡ്രൈവർ')} ${plate(bus)}`, `ട്രിപ്പുകൾ ${S.trips.length} · അവസാന ട്രിപ്പ് ${last ? fmtD(last.TripDate) : '—'}`, 'ആകെ ബാലൻസ്', last ? last.GrandBalance : 0) +
+    `<div class="chips subt">${subs.map(s => `<button class="chip" data-act="dSub" data-v="${s[0]}" aria-pressed="${S.dSub === s[0]}">${s[1]}</button>`).join('')}</div>` + body;
+  if (S.dSub === 'trip') bindTrip();
+  if (S.dSub === 'diesel') bindDiesel();
+}
+
+function renderOwner() {
+  const subs = [['book', 'ബുക്കിംഗുകൾ'], ['trips', 'ട്രിപ്പ് കണക്കുകൾ'], ['entry', 'കണക്ക് ചേർക്കുക'], ['diesel', 'ഡീസൽ ബില്ലുകൾ'], ['report', 'റിപ്പോർട്ട്'], ['buses', 'ബസ് / ഡ്രൈവർ']];
+  const total = S.buses.reduce((a, b) => { const l = lastTrip(b.BusNo, S.trips); return a + (l ? num(l.GrandBalance) : 0); }, 0);
+  const up = upcoming();
+  let body = '';
+  if (S.oSub === 'book') body = ownerBookings();
+  if (S.oSub === 'trips') body = `<div class="chips" style="margin-bottom:12px">${busChips('tBus', S.tBus)}</div>` + tripList(S.trips.filter(t => S.tBus === 'all' || t.BusNo === S.tBus));
+  if (S.oSub === 'entry') body = tripForm(null);
+  if (S.oSub === 'diesel') body = `<div class="chips" style="margin-bottom:12px">${busChips('tBus', S.tBus)}</div>` + dieselForm(null) + `<div style="height:16px"></div>` + dieselGrid(S.diesel.filter(t => S.tBus === 'all' || t.BusNo === S.tBus), true);
+  if (S.oSub === 'report') body = report();
+  if (S.oSub === 'buses') body = `<div class="grid">${S.buses.map(b => `<form class="card pad" data-bus="${esc(b.BusNo)}" style="border-top:5px solid ${colOf(b.BusNo)}">
+      <div class="row" style="margin-bottom:12px">${plate(b.BusNo)}</div>
+      <div class="fg"><label class="f">ഡ്രൈവർ പേര്<input name="Driver" value="${esc(b.Driver)}"></label><label class="f">ഫോൺ (ലോഗിൻ)<input name="Phone" type="tel" inputmode="numeric" value="${esc(b.Phone)}" required></label><label class="f">സീറ്റ്<input name="Seats" type="number" inputmode="numeric" value="${esc(b.Seats)}"></label></div>
+      <button class="btn pri sm" style="margin-top:12px;--c:${colOf(b.BusNo)}">സേവ് ചെയ്യുക</button></form>`).join('')}</div>`;
+  $('#panel').innerHTML = panelHead('#c46a0a', 'O', 'ഓണർ ഡാഷ്‌ബോർഡ്', `${up.length} വരാനിരിക്കുന്ന ബുക്കിംഗ് · ${S.trips.length} ട്രിപ്പ് കണക്കുകൾ`, 'എല്ലാ ബസിൻ്റെയും ബാലൻസ്', total) +
+    `<div class="chips subt">${subs.map(s => `<button class="chip" data-act="oSub" data-v="${s[0]}" aria-pressed="${S.oSub === s[0]}">${s[1]}</button>`).join('')}</div>` + body;
+  if (S.oSub === 'entry') bindTrip();
+  if (S.oSub === 'diesel') bindDiesel();
+}
+
+const busChips = (key, cur) => `<button class="chip" data-act="fBus" data-k="${key}" data-v="all" aria-pressed="${cur === 'all'}">എല്ലാം</button>` + S.buses.map(b => `<button class="chip" style="--c:${colOf(b.BusNo)}" data-act="fBus" data-k="${key}" data-v="${esc(b.BusNo)}" aria-pressed="${cur === b.BusNo}"><i></i>${esc(b.BusNo)}</button>`).join('');
+
+function ownerBookings() {
+  const t = today();
+  let list = S.bookings.filter(b => S.bBus === 'all' || b.BusNo === S.bBus);
+  if (S.bFilter === 'up') list = list.filter(b => active(b) && b.Status !== 'Completed' && (b.ToDate || b.FromDate) >= t);
+  if (S.bFilter === 'past') list = list.filter(b => (b.ToDate || b.FromDate) < t || b.Status === 'Completed');
+  if (S.bFilter === 'cancel') list = list.filter(b => b.Status === 'Cancelled');
+  list.sort((a, b) => S.bFilter === 'up' ? a.FromDate.localeCompare(b.FromDate) : b.FromDate.localeCompare(a.FromDate));
+  const rent = list.filter(active).reduce((a, b) => a + num(b.Rent), 0), adv = list.filter(active).reduce((a, b) => a + num(b.Advance), 0);
+  return `<div class="row" style="margin-bottom:12px"><div class="chips">${[['up', 'വരാനിരിക്കുന്നവ'], ['past', 'കഴിഞ്ഞവ'], ['cancel', 'റദ്ദാക്കിയവ'], ['all', 'എല്ലാം']].map(f => `<button class="chip" data-act="bFilter" data-v="${f[0]}" aria-pressed="${S.bFilter === f[0]}">${f[1]}</button>`).join('')}</div><span class="sp"></span><button class="btn pri gold" data-act="newBk">＋ പുതിയ ബുക്കിംഗ്</button></div>
+  <div class="chips" style="margin-bottom:12px">${busChips('bBus', S.bBus)}</div>
+  <div class="kg" style="margin:0 0 14px"><div class="card kc"><span>ബുക്കിംഗുകൾ</span><b>${list.length}</b></div><div class="card kc"><span>ആകെ വാടക</span><b>${inr(rent)}</b></div><div class="card kc"><span>അഡ്വാൻസ് കിട്ടിയത്</span><b class="pos">${inr(adv)}</b></div><div class="card kc"><span>കിട്ടാനുള്ളത്</span><b class="neg">${inr(rent - adv)}</b></div></div>
+  <div class="list">${list.length ? list.map(b => bookingCard(b, {edit: true})).join('') : '<div class="empty">ബുക്കിംഗുകൾ ഇല്ല</div>'}</div>`;
+}
+
+function bookingForm(b) {
+  b = b || {FromDate: S.calSel >= today() ? S.calSel : today(), BusNo: S.buses[0] && S.buses[0].BusNo, Status: 'Confirmed'};
+  modal(b.ID ? 'ബുക്കിംഗ് തിരുത്തുക' : 'പുതിയ ബുക്കിംഗ്', `<form class="pad" id="fBk">
+    <div class="fg">
+      <label class="f">ബസ്<select name="BusNo">${S.buses.map(x => `<option value="${esc(x.BusNo)}"${x.BusNo === b.BusNo ? ' selected' : ''}>${esc(x.BusNo)} · ${esc(x.Seats)} സീറ്റ്</option>`).join('')}</select></label>
+      <label class="f">യാത്ര തുടങ്ങുന്ന തീയതി<input type="date" name="FromDate" value="${esc(b.FromDate)}" required></label>
+      <label class="f">തിരിച്ചെത്തുന്ന തീയതി<input type="date" name="ToDate" value="${esc(b.ToDate || b.FromDate)}"></label>
+      <label class="f">ബുക്ക് ചെയ്യുന്നവരുടെ പേര്<input name="PartyName" value="${esc(b.PartyName)}" placeholder="പേര് / സ്ഥാപനം" required></label>
+      <label class="f">ഫോൺ നമ്പർ<input type="tel" inputmode="numeric" name="Phone" value="${esc(b.Phone)}"></label>
+      <label class="f">ബുക്കിംഗ് ലൊക്കേഷൻ (പിക്കപ്പ്)<input name="PickupLocation" value="${esc(b.PickupLocation)}" placeholder="എവിടെ നിന്ന്"></label>
+      <label class="f">യാത്ര പോകുന്ന സ്ഥലം<input name="Destination" value="${esc(b.Destination)}" placeholder="എങ്ങോട്ട്" required></label>
+      <label class="f">വാടക (₹)<input type="number" inputmode="numeric" name="Rent" value="${esc(b.Rent)}"></label>
+      <label class="f">അഡ്വാൻസ് (₹)<input type="number" inputmode="numeric" name="Advance" value="${esc(b.Advance)}"></label>
+      <label class="f">സ്റ്റാറ്റസ്<select name="Status">${Object.keys(STAT).map(k => `<option value="${k}"${k === b.Status ? ' selected' : ''}>${STAT[k][0]}</option>`).join('')}</select></label>
+    </div>
+    <label class="f" style="margin-top:12px">കുറിപ്പ്<textarea name="Notes">${esc(b.Notes)}</textarea></label>
+    <input type="hidden" name="ID" value="${esc(b.ID)}">
+    <div class="row" style="margin-top:16px"><span class="sp"></span><button type="button" class="btn ghost" data-act="mclose">റദ്ദാക്കുക</button><button class="btn pri gold">സേവ് ചെയ്യുക</button></div>
+  </form>`);
+  $('#fBk').onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    if (d.ToDate && d.ToDate < d.FromDate) return toast('തിരിച്ചെത്തുന്ന തീയതി തെറ്റാണ്', true);
+    const go = force => act('saveBooking', {...d, force}).then(async r => {
+      if (r && r.conflict) {
+        const yes = await ask('തീയതി ക്ലാഷ്', `${esc(d.BusNo)} ഈ ദിവസങ്ങളിൽ ഇതിനകം ബുക്ക് ചെയ്തിട്ടുണ്ട്: ${r.conflict.map(c => `${shortD(c.FromDate)} · ${esc(c.Destination || '')}`).join(', ')}. എന്നാലും സേവ് ചെയ്യണോ?`, 'എന്നാലും സേവ്', 'var(--orange)');
+        if (yes) { const rr = await act('saveBooking', {...d, force: true}, 'ബുക്കിംഗ് സേവ് ചെയ്തു ✓'); if (rr && rr.ok) closeModal(); }
+        else bookingForm(d);
+      } else if (r && r.ok) { closeModal(); toast('ബുക്കിംഗ് സേവ് ചെയ്തു ✓'); }
+    });
+    const btn = e.target.querySelector('button:not([type])'); btn.disabled = true;
+    go(false).finally(() => { btn.disabled = false; });
+  };
+}
+
+/* ---------- collection sheet form ---------- */
+const ROWS1 = [['Rent', 'വാടക'], ['DriverBatha', 'ഡ്രൈവർ ബത്ത'], ['CleanerBatha', 'ക്ലീനർ ബത്ത'], ['Diesel1', 'ഡീസൽ'], ['Diesel2', 'ഡീസൽ'], ['Diesel3', 'ഡീസൽ']];
+function tripForm(fixedBus) {
+  const bus = fixedBus || (S.draft && S.draft.BusNo) || (S.buses[0] && S.buses[0].BusNo);
+  const d = S.draft && S.draft.BusNo === bus ? S.draft : {BusNo: bus, TripDate: today()};
+  const last = lastTrip(bus, S.trips);
+  const bks = S.bookings.filter(b => b.BusNo === bus && active(b) && b.Status !== 'Completed' && b.FromDate <= addD(today(), 2)).sort((a, b) => b.FromDate.localeCompare(a.FromDate)).slice(0, 8);
+  const dsl = S.diesel.filter(x => x.BusNo === bus).sort((a, b) => b.BillDate.localeCompare(a.BillDate)).slice(0, 6);
+  const inp = k => `<input type="text" inputmode="numeric" name="${k}" value="${esc(d[k] ?? '')}" autocomplete="off" aria-label="${k}">`;
+  return `<form class="paper" id="fTrip">
+    <div class="ph1"><b>GRAND MERIDIAN</b><i>MALAPPURAM</i><u>COLLECTION SHEET</u></div>
+    <div class="sno" title="Sheet number is given automatically">Auto</div>
+    ${bks.length ? `<div class="qp" aria-label="Bookings"><span style="font-weight:800;font-size:13.5px;align-self:center">ബുക്കിംഗിൽ നിന്ന്:</span>${bks.map(b => `<button type="button" data-act="fromBk" data-id="${esc(b.ID)}">${shortD(b.FromDate)} · ${esc(b.Destination || '')}</button>`).join('')}</div>` : ''}
+    <div class="pl">
+      <label>വണ്ടി നമ്പർ: ${fixedBus ? `<output>${esc(bus)}</output><input type="hidden" name="BusNo" value="${esc(bus)}">` : `<select name="BusNo" id="tBusSel">${S.buses.map(b => `<option${b.BusNo === bus ? ' selected' : ''}>${esc(b.BusNo)}</option>`).join('')}</select>`}</label>
+      <label>തിയ്യതി: <input type="date" name="TripDate" value="${esc(d.TripDate || today())}" required></label>
+      <label>കി.മീ. Starting <input type="text" inputmode="numeric" name="KmStart" value="${esc(d.KmStart ?? '')}" placeholder="${last ? esc(last.KmClose) : ''}"></label>
+      <label>Closing <input type="text" inputmode="numeric" name="KmClose" value="${esc(d.KmClose ?? '')}"></label>
+      <label>ആകെ. കി.മീ. <output id="oKm">0</output></label>
+      <label>സ്ഥലം: <input name="Place" value="${esc(d.Place ?? '')}" required></label>
+      <input type="hidden" name="BookingID" value="${esc(d.BookingID ?? '')}">
+    </div>
+    <table class="pt"><thead><tr><th>ഇനം</th><th>Rs.</th><th>Ps.</th></tr></thead><tbody>
+      ${ROWS1.map(r => `<tr><td>${r[1]}${r[0].startsWith('Diesel') ? '<span style="font-weight:400;letter-spacing:1px">.......</span>' : ''}</td><td>${inp(r[0])}</td><td>—</td></tr>`).join('')}
+      <tr class="calc"><td>ആകെ ചെലവ്</td><td id="oExp">0</td><td>—</td></tr>
+      <tr class="calc"><td>ബാലൻസ്</td><td id="oBal">0</td><td>—</td></tr>
+    </tbody></table>
+    ${dsl.length ? `<div class="qp"><span style="font-weight:800;font-size:13.5px;align-self:center">ഡീസൽ ബില്ലിൽ നിന്ന്:</span>${dsl.map(x => `<button type="button" data-act="fromDsl" data-v="${num(x.Amount)}">${shortD(x.BillDate)} · ${inr(x.Amount)}</button>`).join('')}</div>` : ''}
+    <table class="pt" style="margin-top:18px"><tbody>
+      <tr><td>മുമ്പത്തെ ബാലൻസ്</td><td><input type="text" inputmode="numeric" name="PrevBalance" value="${esc(d.PrevBalance ?? '')}" placeholder="${last ? num(last.GrandBalance) : 0}"></td><td>—</td></tr>
+      <tr class="calc"><td>ട്രിപ്പ് ബാലൻസ്</td><td id="oTB">0</td><td>—</td></tr>
+      <tr class="calc"><td>ബാലൻസ്</td><td id="oBA">0</td><td>—</td></tr>
+      <tr><td>ബില്ലുകൾ</td><td>${inp('Bills')}</td><td>—</td></tr>
+      <tr><td>മറ്റു ചെലവുകൾ</td><td>${inp('OtherExpenses')}</td><td>—</td></tr>
+      <tr class="calc big"><td>ആകെ ബാലൻസ്</td><td id="oGB">0</td><td>—</td></tr>
+    </tbody></table>
+    <div class="pf"><label>ഡ്രൈവർ: <input name="DriverName" value="${esc(d.DriverName ?? (S.me.role === 'driver' ? S.me.name : busOf(bus).Driver) ?? '')}"></label><label>ക്ലീനർ: <input name="CleanerName" value="${esc(d.CleanerName ?? '')}"></label></div>
+    <p class="hint">മുമ്പത്തെ ബാലൻസ് ശൂന്യമായി വിട്ടാൽ അവസാന ട്രിപ്പിൻ്റെ ആകെ ബാലൻസ് (${inr(last ? last.GrandBalance : 0)}) തനിയെ എടുക്കും.</p>
+    <div class="row" style="margin-top:16px"><button type="button" class="btn ghost" data-act="clearTrip">മായ്ക്കുക</button><span class="sp"></span><button class="btn pri gold">✓ കണക്ക് സേവ് ചെയ്യുക</button></div>
+  </form>`;
+}
+function bindTrip() {
+  const f = $('#fTrip'); if (!f) return;
+  const upd = () => {
+    const d = Object.fromEntries(new FormData(f));
+    S.draft = d;
+    const t = calcTrip(d);
+    $('#oKm').textContent = t.TotalKm.toLocaleString('en-IN');
+    [['#oExp', t.TotalExpense], ['#oBal', t.Balance], ['#oTB', t.TripBalance], ['#oBA', t.BalanceAfter], ['#oGB', t.GrandBalance]].forEach(([s, v]) => $(s).textContent = num(v).toLocaleString('en-IN'));
+  };
+  f.oninput = upd; upd();
+  const sel = $('#tBusSel'); if (sel) sel.onchange = () => { S.draft = {BusNo: sel.value, TripDate: today()}; renderPanel(); };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (!num(d.Rent)) return toast('വാടക നൽകുക', true);
+    if (num(d.KmClose) && num(d.KmClose) < num(d.KmStart)) return toast('Closing കി.മീ. Starting-നേക്കാൾ കുറവാണ്', true);
+    const t = calcTrip(d);
+    const ok = await ask('കണക്ക് സേവ് ചെയ്യണോ?', `${esc(d.BusNo)} · ${fmtD(d.TripDate)} · ${esc(d.Place)}<br>വാടക ${inr(t.Rent)} · ചെലവ് ${inr(t.TotalExpense)} · ആകെ ബാലൻസ് <b>${inr(t.GrandBalance)}</b>`, 'സേവ് ചെയ്യുക', 'var(--green)');
+    if (!ok) return;
+    const r = await act('saveTrip', d, 'കണക്ക് സേവ് ചെയ്തു ✓');
+    if (r && r.ok) { S.draft = null; if (S.me.role === 'driver') S.dSub = 'trips'; else S.oSub = 'trips'; renderPanel(); }
+  };
+}
+
+function tripList(list) {
+  list = [...list].sort((a, b) => String(b.TripDate + b.CreatedAt).localeCompare(String(a.TripDate + a.CreatedAt)));
+  if (!list.length) return '<div class="empty">ട്രിപ്പ് കണക്കുകൾ ഇല്ല</div>';
+  return `<div class="list">${list.map(t => { const d = pd(t.TripDate); return `<div class="card tr" style="--c:${colOf(t.BusNo)}" data-act="showTrip" data-id="${esc(t.ID)}" role="button" tabindex="0">
+    <div class="dbox"><i>${ML_D[d.getDay()]}</i><b>${d.getDate()}</b><span>${ML_M[d.getMonth()].slice(0, 4)}</span></div>
+    <div><h4>${esc(t.Place || '—')} <span class="muted en" style="font-size:13px">#${esc(t.SheetNo)}</span></h4><div class="m"><span>${esc(t.BusNo)}</span><span>${num(t.TotalKm).toLocaleString('en-IN')} കി.മീ</span><span>വാടക ${inr(t.Rent)}</span><span>ചെലവ് ${inr(t.TotalExpense)}</span><span>ട്രിപ്പ് ബാലൻസ് <b class="${num(t.Balance) < 0 ? 'neg' : 'pos'}">${inr(t.Balance)}</b></span></div></div>
+    <div class="r"><span>ആകെ ബാലൻസ്</span><b>${inr(t.GrandBalance)}</b></div></div>`; }).join('')}</div>`;
+}
+
+function sheetView(t) {
+  const row = (l, v, cls) => `<tr class="${cls || ''}"><td>${l}</td><td style="font-family:var(--en);font-weight:800;font-size:19px;color:#1f3a9a;text-align:right;padding-right:12px">${num(v) ? num(v).toLocaleString('en-IN') : '—'}</td><td>—</td></tr>`;
+  const wa = `*GRAND MERIDIAN · COLLECTION SHEET #${t.SheetNo}*\nവണ്ടി: ${t.BusNo}\nതിയ്യതി: ${fmtD(t.TripDate)}\nസ്ഥലം: ${t.Place}\nകി.മീ: ${t.KmStart} → ${t.KmClose} (${t.TotalKm})\nവാടക: ${inr(t.Rent)}\nആകെ ചെലവ്: ${inr(t.TotalExpense)}\nബാലൻസ്: ${inr(t.Balance)}\nമുമ്പത്തെ ബാലൻസ്: ${inr(t.PrevBalance)}\nആകെ ബാലൻസ്: ${inr(t.GrandBalance)}`;
+  return `<div class="paper" style="margin:0">
+    <div class="ph1"><b>GRAND MERIDIAN</b><i>MALAPPURAM</i><u>COLLECTION SHEET</u></div><div class="sno">${esc(t.SheetNo)}</div>
+    <div class="pl"><label>വണ്ടി നമ്പർ: <output>${esc(t.BusNo)}</output></label><label>തിയ്യതി: <output>${esc(fmtD(t.TripDate))}</output></label>
+    <label>കി.മീ. Starting <output>${esc(t.KmStart)}</output></label><label>Closing <output>${esc(t.KmClose)}</output></label>
+    <label>ആകെ. കി.മീ. <output>${esc(t.TotalKm)}</output></label><label>സ്ഥലം: <output style="font-family:var(--ml)">${esc(t.Place)}</output></label></div>
+    <table class="pt"><thead><tr><th>ഇനം</th><th>Rs.</th><th>Ps.</th></tr></thead><tbody>
+    ${row('വാടക', t.Rent)}${row('ഡ്രൈവർ ബത്ത', t.DriverBatha)}${row('ക്ലീനർ ബത്ത', t.CleanerBatha)}${row('ഡീസൽ', t.Diesel1)}${row('ഡീസൽ', t.Diesel2)}${row('ഡീസൽ', t.Diesel3)}${row('ആകെ ചെലവ്', t.TotalExpense, 'calc')}${row('ബാലൻസ്', t.Balance, 'calc')}</tbody></table>
+    <table class="pt" style="margin-top:18px"><tbody>${row('മുമ്പത്തെ ബാലൻസ്', t.PrevBalance)}${row('ട്രിപ്പ് ബാലൻസ്', t.TripBalance)}${row('ബാലൻസ്', t.BalanceAfter)}${row('ബില്ലുകൾ', t.Bills)}${row('മറ്റു ചെലവുകൾ', t.OtherExpenses)}${row('ആകെ ബാലൻസ്', t.GrandBalance, 'calc big')}</tbody></table>
+    <div class="pf"><label>ഡ്രൈവർ: <output style="flex:1;border-bottom:2px dotted #777">${esc(t.DriverName)}</output></label><label>ക്ലീനർ: <output style="flex:1;border-bottom:2px dotted #777">${esc(t.CleanerName)}</output></label></div>
+    <p class="hint">എൻട്രി: ${esc(t.EnteredBy)} · ${esc(t.CreatedAt)}</p>
+    <div class="row" style="margin-top:14px"><button class="btn ghost" data-act="mclose">അടയ്ക്കുക</button><span class="sp"></span>
+      <a class="btn pri" style="--c:#1faa59" href="https://wa.me/?text=${encodeURIComponent(wa)}" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="btn ghost" data-act="print">പ്രിൻ്റ്</button>
+      ${S.me.role === 'owner' ? `<button class="btn ghost" style="color:#c62828" data-act="delTrip" data-id="${esc(t.ID)}">ഡിലീറ്റ്</button>` : ''}</div>
+  </div>`;
+}
+
+/* ---------- diesel ---------- */
+function dieselForm(fixedBus) {
+  return `<form class="card pad" id="fDsl">
+    <div class="row" style="margin-bottom:12px"><h3 style="margin:0;font-size:20px;font-weight:800">⛽ ഡീസൽ ബിൽ അപ്‌ലോഡ്</h3></div>
+    <div class="fg" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+      <label class="dz" id="dz"><input type="file" accept="image/*" capture="environment" id="dFile" aria-label="Bill photo"><div id="dzIn"><b>📷 ബില്ലിൻ്റെ ഫോട്ടോ എടുക്കുക</b><div class="muted" style="font-weight:600">അല്ലെങ്കിൽ ഗാലറിയിൽ നിന്ന് തിരഞ്ഞെടുക്കുക</div></div></label>
+      <div class="fg">
+        ${fixedBus ? '' : `<label class="f">ബസ്<select name="BusNo">${S.buses.map(b => `<option${S.tBus === b.BusNo ? ' selected' : ''}>${esc(b.BusNo)}</option>`).join('')}</select></label>`}
+        <label class="f">തീയതി<input type="date" name="BillDate" value="${today()}" required></label>
+        <label class="f">തുക (₹)<input type="number" inputmode="decimal" step="0.01" name="Amount" id="dAmt" required></label>
+        <label class="f">റേറ്റ് (₹/ലിറ്റർ)<input type="number" inputmode="decimal" step="0.01" name="Rate" id="dRate"></label>
+        <label class="f">ലിറ്റർ<input type="number" inputmode="decimal" step="0.01" name="Litres" id="dLit"></label>
+        <label class="f">പമ്പ്<input name="Pump" placeholder="പമ്പിൻ്റെ പേര് / സ്ഥലം"></label>
+        <label class="f">ബിൽ നമ്പർ<input name="BillNo"></label>
+      </div>
+    </div>
+    <button class="btn pri gold wide" style="margin-top:14px">⬆ ബിൽ അപ്‌ലോഡ് ചെയ്യുക</button>
+  </form>`;
+}
+function shrink(file, max, q) {
+  return new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', q)); };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error('ഫോട്ടോ വായിക്കാൻ കഴിഞ്ഞില്ല')); };
+    img.src = u;
+  });
+}
+function bindDiesel() {
+  const f = $('#fDsl'); if (!f) return;
+  S.img = null;
+  $('#dFile').onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    try { S.img = await shrink(file, S.demo ? 900 : 1500, S.demo ? .6 : .82); $('#dzIn').innerHTML = `<img src="${S.img}" alt="Bill preview"><div class="muted" style="font-weight:700">മാറ്റാൻ വീണ്ടും ടാപ്പ് ചെയ്യുക</div>`; }
+    catch (err) { toast(err.message, true); }
+  };
+  const calc = () => { const a = num($('#dAmt').value), r = num($('#dRate').value); if (a && r && document.activeElement !== $('#dLit')) $('#dLit').value = (a / r).toFixed(2); };
+  $('#dAmt').oninput = calc; $('#dRate').oninput = calc;
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f)); delete d[''];
+    if (!S.img && !(await ask('ഫോട്ടോ ഇല്ല', 'ബില്ലിൻ്റെ ഫോട്ടോ ഇല്ലാതെ സേവ് ചെയ്യണോ?', 'സേവ് ചെയ്യുക', 'var(--orange)'))) return;
+    d.Image = S.img || '';
+    f.querySelector('button.btn').disabled = true;
+    const r = await act('uploadDiesel', d, 'ഡീസൽ ബിൽ അപ്‌ലോഡ് ചെയ്തു ✓');
+    if (!r || !r.ok) { const b = f.querySelector('button.btn'); if (b) b.disabled = false; }
+  };
+}
+const dImg = x => x.FileID ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(x.FileID)}&sz=w600` : safeImg(x.FileURL);
+function dieselGrid(list, own) {
+  list = [...list].sort((a, b) => String(b.BillDate + b.CreatedAt).localeCompare(String(a.BillDate + a.CreatedAt)));
+  if (!list.length) return '<div class="empty">ഡീസൽ ബില്ലുകൾ ഇല്ല</div>';
+  const tot = list.reduce((a, x) => a + num(x.Amount), 0), lit = list.reduce((a, x) => a + num(x.Litres), 0);
+  return `<div class="kg" style="margin:0 0 12px"><div class="card kc"><span>ബില്ലുകൾ</span><b>${list.length}</b></div><div class="card kc"><span>ആകെ ഡീസൽ തുക</span><b>${inr(tot)}</b></div><div class="card kc"><span>ആകെ ലിറ്റർ</span><b>${lit.toFixed(1)} L</b></div></div>
+  <div class="dg">${list.map(x => { const src = dImg(x), link = x.FileURL && /^https:/.test(x.FileURL) ? x.FileURL : ''; return `<div class="card dc">
+    <div class="im">${src ? `<img src="${esc(src)}" alt="Diesel bill ${esc(x.BillDate)}" loading="lazy" data-act="bigImg" data-src="${esc(src)}">` : '⛽ ഫോട്ടോ ഇല്ല'}</div>
+    <div class="b"><div class="row"><b>${inr(x.Amount)}</b><span class="sp"></span>${own ? plate(x.BusNo) : ''}</div>
+    <div class="muted" style="font-weight:700;font-size:13.5px">${fmtD(x.BillDate)}${num(x.Litres) ? ` · ${num(x.Litres)} L` : ''}${num(x.Rate) ? ` · ₹${num(x.Rate)}/L` : ''}</div>
+    ${x.Pump ? `<div style="font-weight:600;font-size:13.5px">${esc(x.Pump)}</div>` : ''}
+    <div class="row" style="margin-top:6px">${link ? `<a class="btn ghost sm" href="${esc(link)}" target="_blank" rel="noopener">Drive-ൽ തുറക്കുക</a>` : ''}${own ? `<button class="btn ghost sm" style="color:#c62828" data-act="delDsl" data-id="${esc(x.ID)}">ഡിലീറ്റ്</button>` : ''}</div></div></div>`; }).join('')}</div>`;
+}
+
+/* ---------- report ---------- */
+function report() {
+  const months = [...new Set(S.trips.map(t => String(t.TripDate).slice(0, 7)))].sort().reverse();
+  const inM = t => S.rMonth === 'all' || String(t.TripDate || t.BillDate).slice(0, 7) === S.rMonth;
+  const rows = S.buses.map(b => {
+    const tr = S.trips.filter(t => t.BusNo === b.BusNo && inM(t)), ds = S.diesel.filter(x => x.BusNo === b.BusNo && inM({TripDate: x.BillDate}));
+    const s = k => tr.reduce((a, t) => a + num(t[k]), 0), l = lastTrip(b.BusNo, S.trips);
+    const diesel = s('Diesel1') + s('Diesel2') + s('Diesel3');
+    return {b, n: tr.length, km: s('TotalKm'), rent: s('Rent'), exp: s('TotalExpense'), bat: s('DriverBatha') + s('CleanerBatha'), diesel, net: s('Balance'), bills: s('Bills') + s('OtherExpenses'), dslUp: ds.reduce((a, x) => a + num(x.Amount), 0), bal: l ? num(l.GrandBalance) : 0};
+  });
+  const T = k => rows.reduce((a, r) => a + r[k], 0), max = Math.max(1, ...rows.map(r => r.rent));
+  return `<div class="chips" style="margin-bottom:12px"><button class="chip" data-act="rMonth" data-v="all" aria-pressed="${S.rMonth === 'all'}">എല്ലാ കാലവും</button>${months.map(m => `<button class="chip" data-act="rMonth" data-v="${m}" aria-pressed="${S.rMonth === m}">${ML_M[+m.slice(5) - 1]} ${m.slice(0, 4)}</button>`).join('')}</div>
+  <div class="kg" style="margin:0 0 14px"><div class="card kc"><span>ആകെ വാടക</span><b>${inr(T('rent'))}</b></div><div class="card kc"><span>ആകെ ചെലവ്</span><b class="neg">${inr(T('exp'))}</b></div><div class="card kc"><span>ട്രിപ്പ് ലാഭം</span><b class="pos">${inr(T('net'))}</b></div><div class="card kc"><span>ആകെ കി.മീ</span><b>${T('km').toLocaleString('en-IN')}</b></div><div class="card kc"><span>ട്രിപ്പുകൾ</span><b>${T('n')}</b></div></div>
+  <div class="rep">${rows.map(r => `<div class="card rb" style="border-left:6px solid ${colOf(r.b.BusNo)}">
+    <div class="row">${plate(r.b.BusNo)}<span style="font-weight:700">${esc(r.b.Driver || '')}</span><span class="sp"></span><span class="muted" style="font-weight:700">ആകെ ബാലൻസ്</span><b class="money" style="font-size:20px">${inr(r.bal)}</b></div>
+    <div class="bar" title="വാടക vs ചെലവ്"><i style="width:${(r.diesel / max * 100).toFixed(1)}%;background:#ef7d1a"></i><i style="width:${(r.bat / max * 100).toFixed(1)}%;background:#6b3fa0"></i><i style="width:${(Math.max(0, r.net) / max * 100).toFixed(1)}%;background:#2e9e48"></i></div>
+    <div class="row" style="gap:14px;font-size:12.5px;font-weight:700;color:var(--ink2)"><span><span style="color:#ef7d1a">■</span> ഡീസൽ</span><span><span style="color:#6b3fa0">■</span> ബത്ത</span><span><span style="color:#2e9e48">■</span> ബാലൻസ്</span></div>
+    <div class="rg"><div><span>ട്രിപ്പുകൾ</span><b>${r.n}</b></div><div><span>കി.മീ</span><b>${r.km.toLocaleString('en-IN')}</b></div><div><span>വാടക</span><b>${inr(r.rent)}</b></div><div><span>ഡീസൽ</span><b>${inr(r.diesel)}</b></div><div><span>ബത്ത</span><b>${inr(r.bat)}</b></div><div><span>ട്രിപ്പ് ബാലൻസ്</span><b class="${r.net < 0 ? 'neg' : 'pos'}">${inr(r.net)}</b></div><div><span>ബില്ലുകൾ+മറ്റു</span><b>${inr(r.bills)}</b></div><div><span>₹/കി.മീ</span><b>${r.km ? (r.rent / r.km).toFixed(1) : '—'}</b></div><div><span>അപ്‌ലോഡ് ചെയ്ത ഡീസൽ</span><b>${inr(r.dslUp)}</b></div></div>
+  </div>`).join('')}</div>`;
+}
+
+/* ================= navigation & events ================= */
+function go(v) {
+  S.view = v;
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + v));
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  scrollTo({top: 0, behavior: 'smooth'});
+  try { history.replaceState(null, '', '#' + v); } catch (e) {}
+}
+
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const a = el.dataset.act, v = el.dataset.v, id = el.dataset.id;
+  if (a === 'mclose') { if (el.dataset.self && e.target !== el) return; return closeModal(); }
+  if (a === 'go') return go(v);
+  if (a === 'calBus') { S.calBus = v; return renderCal(); }
+  if (a === 'calDay') { S.calSel = v; const d = pd(v); if (d.getMonth() !== S.calM[1]) S.calM = [d.getFullYear(), d.getMonth()]; renderCal(); if (innerWidth < 860) $('#dayPanel').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+  if (a === 'calNav') { if (v === '0') { const d = new Date(); S.calM = [d.getFullYear(), d.getMonth()]; S.calSel = today(); } else { const d = new Date(S.calM[0], S.calM[1] + Number(v), 1); S.calM = [d.getFullYear(), d.getMonth()]; } return renderCal(); }
+  if (a === 'dSub') { S.dSub = v; return renderPanel(); }
+  if (a === 'oSub') { S.oSub = v; return renderPanel(); }
+  if (a === 'bFilter') { S.bFilter = v; return renderPanel(); }
+  if (a === 'fBus') { S[el.dataset.k] = v; return renderPanel(); }
+  if (a === 'rMonth') { S.rMonth = v; return renderPanel(); }
+  if (a === 'logout') { S.auth = null; save('gm_auth', null); S.draft = null; const r = await call('boot').catch(() => null); apply(r); return toast('ലോഗൗട്ട് ചെയ്തു'); }
+  if (a === 'newBk') return bookingForm();
+  if (a === 'newBkOn') { S.calSel = v; return bookingForm({FromDate: v, ToDate: v, BusNo: (S.buses.find(b => !onRoad(b.BusNo, v)) || S.buses[0] || {}).BusNo, Status: 'Confirmed'}); }
+  if (a === 'editBk') return bookingForm(S.bookings.find(b => b.ID === id));
+  if (a === 'bkStatus') return act('bookingStatus', {ID: id, Status: el.dataset.s}, 'സ്റ്റാറ്റസ് മാറ്റി ✓');
+  if (a === 'delBk') { if (await ask('ബുക്കിംഗ് ഡിലീറ്റ്', 'ഈ ബുക്കിംഗ് പൂർണ്ണമായി ഡിലീറ്റ് ചെയ്യണോ?', 'ഡിലീറ്റ്')) act('deleteBooking', {ID: id}, 'ഡിലീറ്റ് ചെയ്തു'); return; }
+  if (a === 'showTrip') { const t = S.trips.find(x => x.ID === id); if (t) modal('', sheetView(t), 'paperm'); return; }
+  if (a === 'delTrip') { if (await ask('കണക്ക് ഡിലീറ്റ്', 'ഈ ട്രിപ്പ് കണക്ക് ഡിലീറ്റ് ചെയ്യണോ?', 'ഡിലീറ്റ്')) act('deleteTrip', {ID: id}, 'ഡിലീറ്റ് ചെയ്തു'); return; }
+  if (a === 'delDsl') { if (await ask('ബിൽ ഡിലീറ്റ്', 'ഈ ഡീസൽ ബിൽ ലിസ്റ്റിൽ നിന്ന് മാറ്റണോ?', 'ഡിലീറ്റ്')) act('deleteDiesel', {ID: id}, 'ഡിലീറ്റ് ചെയ്തു'); return; }
+  if (a === 'bigImg') return modal('ഡീസൽ ബിൽ', `<div class="pad" style="text-align:center"><img src="${esc(el.dataset.src.replace('sz=w600', 'sz=w1600'))}" alt="Diesel bill" style="max-width:100%;border-radius:12px;margin:0 auto"></div>`);
+  if (a === 'print') { try { window.print(); } catch (err) { toast('പ്രിൻ്റ് ഇവിടെ ലഭ്യമല്ല', true); } return; }
+  if (a === 'clearTrip') { S.draft = null; return renderPanel(); }
+  if (a === 'fromBk') {
+    const b = S.bookings.find(x => x.ID === id), f = $('#fTrip'); if (!b || !f) return;
+    f.TripDate.value = b.FromDate; f.Place.value = b.Destination || ''; f.BookingID.value = b.ID; if (num(b.Rent)) f.Rent.value = num(b.Rent);
+    f.dispatchEvent(new Event('input')); return toast('ബുക്കിംഗ് വിവരങ്ങൾ ചേർത്തു');
+  }
+  if (a === 'fromDsl') {
+    const f = $('#fTrip'); if (!f) return;
+    const slot = ['Diesel1', 'Diesel2', 'Diesel3'].find(k => !num(f[k].value));
+    if (!slot) return toast('മൂന്ന് ഡീസൽ കോളവും നിറഞ്ഞു', true);
+    f[slot].value = v; f.dispatchEvent(new Event('input')); return;
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.tr[data-act]')) { e.preventDefault(); e.target.click(); }
+});
+document.addEventListener('submit', async e => {
+  const f = e.target;
+  if (f.id === 'fDriver') {
+    e.preventDefault();
+    const p = phone10($('#lPhone').value);
+    if (p.length !== 10) { $('#eDriver').textContent = '10 അക്ക ഫോൺ നമ്പർ നൽകുക'; return; }
+    await login({role: 'driver', phone: p}, '#eDriver', 'ഈ നമ്പർ ഒരു ബസിലും രജിസ്റ്റർ ചെയ്തിട്ടില്ല');
+  }
+  if (f.id === 'fOwner') { e.preventDefault(); await login({role: 'owner', pass: $('#lPass').value}, '#eOwner', 'പാസ്‌വേഡ് തെറ്റാണ്'); }
+  if (f.dataset.bus) { e.preventDefault(); act('saveBus', {BusNo: f.dataset.bus, ...Object.fromEntries(new FormData(f))}, 'സേവ് ചെയ്തു ✓'); }
+});
+async function login(auth, errSel, errMsg) {
+  const prev = S.auth; S.auth = auth;
+  try {
+    const r = await call('login');
+    if (r && r.ok) { save('gm_auth', auth); apply(r); toast(r.me.role === 'owner' ? 'സ്വാഗതം, ഓണർ!' : `സ്വാഗതം, ${r.me.name}!`); }
+    else { S.auth = prev; $(errSel).textContent = errMsg; }
+  } catch (err) { S.auth = prev; $(errSel).textContent = err.message || 'കണക്ഷൻ പിശക്'; }
+}
+
+/* ================= start ================= */
+const letters = (el, word, base) => { el.innerHTML = [...word].map((c, i) => `<span class="ch" style="--i:${base + i}">${c}</span>`).join(''); };
+letters($('#w1'), 'GRAND', 0); letters($('#w2'), 'Meridian', 6);
+letters($('#hb1'), 'GRAND', 0); letters($('#hb2'), 'Meridian', 6);
+$('#sbus').innerHTML = busSVG('#e0137c', 's');
+$('#streaks').innerHTML = Array.from({length: 14}, (_, i) => `<span style="--t:${(i * 7.3 + 6) % 100}%;--d:${2 + (i % 5) * .6}s;--dl:-${(i * .37) % 3}s;--c:${['#ffcf70', '#ff7aa8', '#8fb8ff'][i % 3]}"></span>`).join('');
+const palm = x => `<g transform="translate(${x} 0)" fill="#0a1f4d"><path d="M28 130 C30 100 34 70 40 48 L44 49 C39 72 36 100 35 130Z"/><path d="M42 48 C25 38 8 42 0 54 C14 46 28 46 42 50Z M42 48 C52 30 70 28 82 36 C68 34 54 40 44 50Z M42 48 C36 26 22 18 8 20 C22 24 34 34 41 50Z M42 48 C60 42 76 48 84 60 C70 52 56 50 43 51Z M42 48 C46 28 58 16 70 14 C58 22 50 34 44 50Z"/></g>`;
+$('#palms').innerHTML = [20, 160, 330, 420, 560, 620, 760, 930, 1020, 1160].map(palm).join('');
+
+const splashMin = new Promise(r => setTimeout(r, 3200));
+const hideSplash = () => $('#splash').classList.add('out');
+$('#splash').addEventListener('click', hideSplash);
+const start = location.hash.slice(1);
+if (['home', 'cal', 'fleet', 'panel'].includes(start)) go(start);
+call('boot').then(r => {
+  if (r && r.ok && S.auth && r.me.role === 'public') { S.auth = null; save('gm_auth', null); }
+  apply(r);
+}).catch(e => { render(); toast('ഡാറ്റ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല: ' + (e.message || ''), true); })
+  .finally(() => splashMin.then(hideSplash));
+render();
+}
+</script>
+</body>
+</html>
