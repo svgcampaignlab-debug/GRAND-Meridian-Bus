@@ -366,6 +366,8 @@ label.f{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14p
 @media(max-width:520px){.pl,.pf{grid-template-columns:minmax(0,1fr)}.sno{position:static;display:block;text-align:center;margin-top:6px}}
 .qp{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .qp button{border:1px dashed #9aa7c6;background:#f3f6fd;border-radius:10px;padding:6px 10px;font-weight:700;font-size:13.5px;cursor:pointer;min-height:38px}
+.pct{display:inline-block;font-family:var(--en);font-weight:800;font-size:12px;padding:1px 7px;border-radius:99px;background:#e8eefc;color:#1f3a9a;vertical-align:middle}
+.spin{width:44px;height:44px;margin:0 auto;border-radius:50%;border:4px solid #e3e8f1;border-top-color:var(--gold);animation:spin .8s linear infinite}
 .hint{font-weight:600;font-size:13px;color:var(--muted);margin:6px 0 0}
 
 /* trip & diesel lists */
@@ -433,7 +435,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14p
 <script>
 {
 /* ================= config ================= */
-const API_URL = 'https://script.google.com/macros/s/AKfycbzJagynlttVUQXGnOuI1W6J--u5-B9QYfaXbwiKJhEeKh_4xUja4EyEAOuvBZZoULROsA/exec'; // only if this page is hosted outside Apps Script: paste the web-app /exec URL here
+const API_URL = 'https://script.google.com/macros/s/AKfycbxtpkFTuWUp_8AouNFfDclxSDxm__zU_XhXdk2Bu4-me3SyCRFX6ZlkqDWtzw95rL3kxQ/exec'; // only if this page is hosted outside Apps Script: paste the web-app /exec URL here
 
 const ML_M = ['ജനുവരി','ഫെബ്രുവരി','മാർച്ച്','ഏപ്രിൽ','മേയ്','ജൂൺ','ജൂലൈ','ഓഗസ്റ്റ്','സെപ്റ്റംബർ','ഒക്ടോബർ','നവംബർ','ഡിസംബർ'];
 const ML_D = ['ഞാ','തി','ചൊ','ബു','വ്യാ','വെ','ശ'];
@@ -441,11 +443,14 @@ const ML_DF = ['ഞായർ','തിങ്കൾ','ചൊവ്വ','ബുധ�
 const STAT = {Confirmed:['ഉറപ്പിച്ചു','#2e9e48'],Tentative:['താൽക്കാലികം','#ef7d1a'],Completed:['പൂർത്തിയായി','#2f5fb3'],Cancelled:['റദ്ദാക്കി','#e53935']};
 /* Grand Meridian fleet: bus number + seat capacity */
 const FLEET = [
-  {BusNo:'KL02BG2424', Seats:49, Driver:'SADATH', Color:'#2f5fb3'},
-  {BusNo:'KL17Q3533',  Seats:49, Driver:'BABU', Color:'#2e9e48'},
-  {BusNo:'KL40L7226',  Seats:49, Driver:'SHOWKATH', Color:'#ef7d1a'},
-  {BusNo:'KL17Z2672',  Seats:34, Driver:'', Color:'#6b3fa0'}
+  {BusNo:'KL02BG2424', Seats:49, Driver:'SADATH', Color:'#2f5fb3', DriverPct:10, CleanerPct:7.5},
+  {BusNo:'KL17Q3533',  Seats:49, Driver:'BABU', Color:'#2e9e48', DriverPct:10, CleanerPct:7.5},
+  {BusNo:'KL40L7226',  Seats:49, Driver:'SHOWKATH', Color:'#ef7d1a', DriverPct:10, CleanerPct:7.5},
+  {BusNo:'KL17Z2672',  Seats:34, Driver:'', Color:'#6b3fa0', DriverPct:11, CleanerPct:7.5}
 ];
+/* Batha = % of rent. Big bus (40+ seats): driver 10%, small bus: driver 11%, cleaner 7.5% */
+const pctOf = no => { const b = (typeof S !== 'undefined' && S.buses.find(x => x.BusNo === no)) || FLEET.find(x => x.BusNo === no) || {}; const big = num(b.Seats) >= 40; return {d: num(b.DriverPct) || (big ? 10 : 11), c: num(b.CleanerPct) || 7.5}; };
+const isOwner = () => S.me.role === 'owner';
 const PALETTE = ['#2f5fb3','#2e9e48','#ef7d1a','#6b3fa0','#0e9aa0','#e0137c'];
 
 /* ================= helpers ================= */
@@ -499,11 +504,16 @@ const S = {
 /* ================= demo store (used only when not connected to the Sheet) ================= */
 
 
+const OWNER_ONLY = ['PrevBalance','TripBalance','BalanceAfter','Bills','OtherExpenses','GrandBalance'];
+function stripOwner(t) { const o = {...t}; OWNER_ONLY.forEach(k => delete o[k]); return o; }
 /* ================= trip maths (same as the Sheet backend) ================= */
 function lastTrip(bus, trips) { return trips.filter(t => t.BusNo === bus).sort((a, b) => String(a.TripDate + a.CreatedAt).localeCompare(String(b.TripDate + b.CreatedAt))).pop(); }
 function calcTrip(x, trips) {
   const t = {...x};
   ['KmStart','KmClose','Rent','DriverBatha','CleanerBatha','Diesel1','Diesel2','Diesel3','Bills','OtherExpenses'].forEach(k => t[k] = num(x[k]));
+  const pc = pctOf(x.BusNo), blank = v => v === '' || v == null;
+  if (blank(x.DriverBatha)) t.DriverBatha = Math.round(t.Rent * pc.d / 100);
+  if (blank(x.CleanerBatha)) t.CleanerBatha = Math.round(t.Rent * pc.c / 100);
   const last = lastTrip(x.BusNo, trips || S.trips);
   t.PrevBalance = x.PrevBalance === '' || x.PrevBalance == null ? (last ? num(last.GrandBalance) : 0) : num(x.PrevBalance);
   t.TotalKm = t.KmClose > t.KmStart ? t.KmClose - t.KmStart : 0;
@@ -535,7 +545,7 @@ function call(action, data) {
 function mergeFleet(list) {
   const norm = v => String(v || '').replace(/\s+/g, '').toUpperCase();
   const got = (list || []).filter(b => b && b.BusNo).map(b => ({...b, BusNo: norm(b.BusNo)}));
-  const out = FLEET.map(f => { const g = got.find(b => b.BusNo === f.BusNo) || {}; return {...f, ...g, Seats: num(g.Seats) || f.Seats, Driver: g.Driver || f.Driver, Color: g.Color || f.Color, Phone: g.Phone || ''}; });
+  const out = FLEET.map(f => { const g = got.find(b => b.BusNo === f.BusNo) || {}; return {...f, ...g, Seats: num(g.Seats) || f.Seats, Driver: g.Driver || f.Driver, Color: g.Color || f.Color, Phone: g.Phone || '', DriverPct: num(g.DriverPct) || f.DriverPct, CleanerPct: num(g.CleanerPct) || f.CleanerPct}; });
   got.filter(b => !FLEET.some(f => f.BusNo === b.BusNo)).forEach(b => out.push(b));
   return out;
 }
@@ -723,7 +733,7 @@ function renderFleet() {
       <div class="bimg" style="height:110px">${busSVG(colOf(b.BusNo), 'f' + i, b.BusNo)}</div>
       <div class="row">${plate(b.BusNo)}<span class="sp"></span><span class="tag" style="--c:${colOf(b.BusNo)}">${esc(b.Seats)} സീറ്റ്</span></div>
       <div class="row" style="font-weight:700;color:var(--ink2)"><span>🧑‍✈️ ${esc(b.Driver || 'ഡ്രൈവർ')}</span>${b.Phone ? `<span>📞 <a href="tel:${esc(b.Phone)}">${esc(b.Phone)}</a></span>` : ''}<span>📅 ഈ മാസം ${daysBooked} ദിവസം ബുക്ക്ഡ്</span></div>
-      ${own || S.me.bus === b.BusNo ? `<div class="rg"><div><span>ട്രിപ്പുകൾ</span><b>${tr.length}</b></div><div><span>ആകെ കി.മീ</span><b>${tr.reduce((a, t) => a + num(t.TotalKm), 0).toLocaleString('en-IN')}</b></div><div><span>ആകെ ബാലൻസ്</span><b>${inr(last ? last.GrandBalance : 0)}</b></div></div>` : ''}
+      ${own ? `<div class="rg"><div><span>ട്രിപ്പുകൾ</span><b>${tr.length}</b></div><div><span>ആകെ കി.മീ</span><b>${tr.reduce((a, t) => a + num(t.TotalKm), 0).toLocaleString('en-IN')}</b></div><div><span>ആകെ ബാലൻസ്</span><b>${inr(last ? last.GrandBalance : 0)}</b></div></div>` : ''}
       <div style="font-weight:800;margin-top:4px">വരാനിരിക്കുന്നവ</div>
       <div class="list">${up.length ? up.map(k => `<div class="row" style="padding:8px 10px;border-radius:12px;background:var(--soft);font-weight:700;font-size:14px"><span class="money" style="min-width:64px">${shortD(k.FromDate)}</span><span class="sp">${esc(k.PickupLocation || '')} → ${esc(k.Destination || '')}</span>${statusTag(k.Status)}</div>`).join('') : '<div class="empty" style="padding:14px">ബുക്കിംഗ് ഇല്ല</div>'}</div>
     </div>`;
@@ -772,7 +782,7 @@ function renderDriver() {
   if (S.dSub === 'diesel') body = dieselForm(bus) + `<div class="sh" style="margin-top:22px"><div class="t"><h2 style="font-size:22px"><span>Uploaded</span>അപ്‌ലോഡ് ചെയ്ത ബില്ലുകൾ</h2></div></div>` + dieselGrid(S.diesel);
   if (S.dSub === 'trips') body = tripList(S.trips);
   if (S.dSub === 'book') { const up = upcoming(bus); body = `<div class="list">${up.length ? up.map(b => bookingCard(b)).join('') : '<div class="empty">ഈ ബസിന് വരാനിരിക്കുന്ന ബുക്കിംഗ് ഇല്ല</div>'}</div>`; }
-  $('#panel').innerHTML = panelHead(c, (S.me.name || 'D')[0], `${esc(S.me.name || 'ഡ്രൈവർ')} ${plate(bus)}`, `ട്രിപ്പുകൾ ${S.trips.length} · അവസാന ട്രിപ്പ് ${last ? fmtD(last.TripDate) : '—'}`, 'ആകെ ബാലൻസ്', last ? last.GrandBalance : 0) +
+  $('#panel').innerHTML = panelHead(c, (S.me.name || 'D')[0], `${esc(S.me.name || 'ഡ്രൈവർ')} ${plate(bus)}`, `ട്രിപ്പുകൾ ${S.trips.length} · അവസാന ട്രിപ്പ് ${last ? fmtD(last.TripDate) : '—'}`, 'ഈ മാസത്തെ വാടക', S.trips.filter(t => String(t.TripDate).slice(0, 7) === today().slice(0, 7)).reduce((a, t) => a + num(t.Rent), 0)) +
     `<div class="chips subt">${subs.map(s => `<button class="chip" data-act="dSub" data-v="${s[0]}" aria-pressed="${S.dSub === s[0]}">${s[1]}</button>`).join('')}</div>` + body;
   if (S.dSub === 'trip') bindTrip();
   if (S.dSub === 'diesel') bindDiesel();
@@ -790,7 +800,7 @@ function renderOwner() {
   if (S.oSub === 'report') body = report();
   if (S.oSub === 'buses') body = `<div class="grid">${S.buses.map(b => `<form class="card pad" data-bus="${esc(b.BusNo)}" style="border-top:5px solid ${colOf(b.BusNo)}">
       <div class="row" style="margin-bottom:12px">${plate(b.BusNo)}</div>
-      <div class="fg"><label class="f">ഡ്രൈവർ പേര്<input name="Driver" value="${esc(b.Driver)}"></label><label class="f">ഫോൺ (ലോഗിൻ)<input name="Phone" type="tel" inputmode="numeric" value="${esc(b.Phone)}" required></label><label class="f">സീറ്റ്<input name="Seats" type="number" inputmode="numeric" value="${esc(b.Seats)}"></label></div>
+      <div class="fg"><label class="f">ഡ്രൈവർ പേര്<input name="Driver" value="${esc(b.Driver)}"></label><label class="f">ഫോൺ (ലോഗിൻ)<input name="Phone" type="tel" inputmode="numeric" value="${esc(b.Phone)}" required></label><label class="f">സീറ്റ്<input name="Seats" type="number" inputmode="numeric" value="${esc(b.Seats)}"></label><label class="f">ഡ്രൈവർ ബത്ത %<input name="DriverPct" type="number" inputmode="decimal" step="0.1" value="${esc(pctOf(b.BusNo).d)}"></label><label class="f">ക്ലീനർ ബത്ത %<input name="CleanerPct" type="number" inputmode="decimal" step="0.1" value="${esc(pctOf(b.BusNo).c)}"></label></div>
       <button class="btn pri sm" style="margin-top:12px;--c:${colOf(b.BusNo)}">സേവ് ചെയ്യുക</button></form>`).join('')}</div>`;
   $('#panel').innerHTML = panelHead('#c46a0a', 'O', 'ഓണർ ഡാഷ്‌ബോർഡ്', `${up.length} വരാനിരിക്കുന്ന ബുക്കിംഗ് · ${S.trips.length} ട്രിപ്പ് കണക്കുകൾ`, 'എല്ലാ ബസിൻ്റെയും ബാലൻസ്', total) +
     `<div class="chips subt">${subs.map(s => `<button class="chip" data-act="oSub" data-v="${s[0]}" aria-pressed="${S.oSub === s[0]}">${s[1]}</button>`).join('')}</div>` + body;
@@ -872,32 +882,43 @@ function tripForm(fixedBus) {
       <input type="hidden" name="BookingID" value="${esc(d.BookingID ?? '')}">
     </div>
     <table class="pt"><thead><tr><th>ഇനം</th><th>Rs.</th><th>Ps.</th></tr></thead><tbody>
-      ${ROWS1.map(r => `<tr><td>${r[1]}${r[0].startsWith('Diesel') ? '<span style="font-weight:400;letter-spacing:1px">.......</span>' : ''}</td><td>${inp(r[0])}</td><td>—</td></tr>`).join('')}
+      ${ROWS1.map(r => {
+        const auto = r[0] === 'DriverBatha' || r[0] === 'CleanerBatha', pc = pctOf(bus), p = r[0] === 'DriverBatha' ? pc.d : pc.c;
+        const lab = `${r[1]}${r[0].startsWith('Diesel') ? '<span style="font-weight:400;letter-spacing:1px">.......</span>' : ''}${auto ? ` <span class="pct">${p}%</span>` : ''}`;
+        if (auto && !isOwner()) return `<tr class="calc"><td>${lab}</td><td id="o${r[0]}">0</td><td>—</td></tr>`;
+        if (auto) return `<tr><td>${lab}</td><td><input type="text" inputmode="numeric" name="${r[0]}" value="${esc(d[r[0]] ?? '')}" data-auto="1" autocomplete="off" aria-label="${r[0]}"></td><td>—</td></tr>`;
+        return `<tr><td>${lab}</td><td>${inp(r[0])}</td><td>—</td></tr>`; }).join('')}
       <tr class="calc"><td>ആകെ ചെലവ്</td><td id="oExp">0</td><td>—</td></tr>
       <tr class="calc"><td>ബാലൻസ്</td><td id="oBal">0</td><td>—</td></tr>
     </tbody></table>
     ${dsl.length ? `<div class="qp"><span style="font-weight:800;font-size:13.5px;align-self:center">ഡീസൽ ബില്ലിൽ നിന്ന്:</span>${dsl.map(x => `<button type="button" data-act="fromDsl" data-v="${num(x.Amount)}">${shortD(x.BillDate)} · ${inr(x.Amount)}</button>`).join('')}</div>` : ''}
-    <table class="pt" style="margin-top:18px"><tbody>
+    ${isOwner() ? `<table class="pt" style="margin-top:18px"><tbody>
       <tr><td>മുമ്പത്തെ ബാലൻസ്</td><td><input type="text" inputmode="numeric" name="PrevBalance" value="${esc(d.PrevBalance ?? '')}" placeholder="${last ? num(last.GrandBalance) : 0}"></td><td>—</td></tr>
       <tr class="calc"><td>ട്രിപ്പ് ബാലൻസ്</td><td id="oTB">0</td><td>—</td></tr>
       <tr class="calc"><td>ബാലൻസ്</td><td id="oBA">0</td><td>—</td></tr>
       <tr><td>ബില്ലുകൾ</td><td>${inp('Bills')}</td><td>—</td></tr>
       <tr><td>മറ്റു ചെലവുകൾ</td><td>${inp('OtherExpenses')}</td><td>—</td></tr>
       <tr class="calc big"><td>ആകെ ബാലൻസ്</td><td id="oGB">0</td><td>—</td></tr>
-    </tbody></table>
+    </tbody></table>` : ''}
     <div class="pf"><label>ഡ്രൈവർ: <input name="DriverName" value="${esc(d.DriverName ?? (S.me.role === 'driver' ? S.me.name : busOf(bus).Driver) ?? '')}"></label><label>ക്ലീനർ: <input name="CleanerName" value="${esc(d.CleanerName ?? '')}"></label></div>
-    <p class="hint">മുമ്പത്തെ ബാലൻസ് ശൂന്യമായി വിട്ടാൽ അവസാന ട്രിപ്പിൻ്റെ ആകെ ബാലൻസ് (${inr(last ? last.GrandBalance : 0)}) തനിയെ എടുക്കും.</p>
+    <p class="hint">ഡ്രൈവർ ബത്ത വാടകയുടെ ${pctOf(bus).d}%, ക്ലീനർ ബത്ത ${pctOf(bus).c}% ആയി തനിയെ കണക്കാക്കും.${isOwner() ? ` മുമ്പത്തെ ബാലൻസ് ശൂന്യമായി വിട്ടാൽ അവസാന ട്രിപ്പിൻ്റെ ആകെ ബാലൻസ് (${inr(last ? last.GrandBalance : 0)}) തനിയെ എടുക്കും.` : ''}</p>
     <div class="row" style="margin-top:16px"><button type="button" class="btn ghost" data-act="clearTrip">മായ്ക്കുക</button><span class="sp"></span><button class="btn pri gold">✓ കണക്ക് സേവ് ചെയ്യുക</button></div>
   </form>`;
 }
 function bindTrip() {
   const f = $('#fTrip'); if (!f) return;
-  const upd = () => {
+  const autoFill = () => {
+    const rent = num(f.Rent.value), pc = pctOf(f.BusNo.value);
+    f.querySelectorAll('input[data-auto]').forEach(i => { if (!i.dataset.manual) i.value = rent ? Math.round(rent * (i.name === 'DriverBatha' ? pc.d : pc.c) / 100) : ''; });
+  };
+  const upd = e => {
+    if (e && e.target && e.target.dataset && e.target.dataset.auto) e.target.dataset.manual = e.target.value === '' ? '' : '1';
+    if (!e || e.target === f || (e.target && e.target.name === 'Rent')) autoFill();
     const d = Object.fromEntries(new FormData(f));
     S.draft = d;
     const t = calcTrip(d);
     $('#oKm').textContent = t.TotalKm.toLocaleString('en-IN');
-    [['#oExp', t.TotalExpense], ['#oBal', t.Balance], ['#oTB', t.TripBalance], ['#oBA', t.BalanceAfter], ['#oGB', t.GrandBalance]].forEach(([s, v]) => $(s).textContent = num(v).toLocaleString('en-IN'));
+    [['#oDriverBatha', t.DriverBatha], ['#oCleanerBatha', t.CleanerBatha], ['#oExp', t.TotalExpense], ['#oBal', t.Balance], ['#oTB', t.TripBalance], ['#oBA', t.BalanceAfter], ['#oGB', t.GrandBalance]].forEach(([s, v]) => { const el = $(s); if (el) el.textContent = num(v).toLocaleString('en-IN'); });
   };
   f.oninput = upd; upd();
   const sel = $('#tBusSel'); if (sel) sel.onchange = () => { S.draft = {BusNo: sel.value, TripDate: today()}; renderPanel(); };
@@ -907,9 +928,11 @@ function bindTrip() {
     if (!num(d.Rent)) return toast('വാടക നൽകുക', true);
     if (num(d.KmClose) && num(d.KmClose) < num(d.KmStart)) return toast('Closing കി.മീ. Starting-നേക്കാൾ കുറവാണ്', true);
     const t = calcTrip(d);
-    const ok = await ask('കണക്ക് സേവ് ചെയ്യണോ?', `${esc(d.BusNo)} · ${fmtD(d.TripDate)} · ${esc(d.Place)}<br>വാടക ${inr(t.Rent)} · ചെലവ് ${inr(t.TotalExpense)} · ആകെ ബാലൻസ് <b>${inr(t.GrandBalance)}</b>`, 'സേവ് ചെയ്യുക', 'var(--green)');
+    const ok = await ask('കണക്ക് സേവ് ചെയ്യണോ?', `${esc(d.BusNo)} · ${fmtD(d.TripDate)} · ${esc(d.Place)}<br>വാടക ${inr(t.Rent)} · ഡ്രൈവർ ബത്ത ${inr(t.DriverBatha)} · ക്ലീനർ ബത്ത ${inr(t.CleanerBatha)}<br>ആകെ ചെലവ് ${inr(t.TotalExpense)} · ബാലൻസ് <b>${inr(t.Balance)}</b>${isOwner() ? ` · ആകെ ബാലൻസ് <b>${inr(t.GrandBalance)}</b>` : ''}`, 'സേവ് ചെയ്യുക', 'var(--green)');
     if (!ok) return;
+    modal('', `<div class="pad" style="text-align:center;padding:30px"><div class="spin"></div><p style="font-weight:800;margin:14px 0 0">കണക്ക് സേവ് ചെയ്യുന്നു…</p></div>`);
     const r = await act('saveTrip', d, 'കണക്ക് സേവ് ചെയ്തു ✓');
+    closeModal();
     if (r && r.ok) { S.draft = null; if (S.me.role === 'driver') S.dSub = 'trips'; else S.oSub = 'trips'; renderPanel(); }
   };
 }
@@ -919,13 +942,13 @@ function tripList(list) {
   if (!list.length) return '<div class="empty">ട്രിപ്പ് കണക്കുകൾ ഇല്ല</div>';
   return `<div class="list">${list.map(t => { const d = pd(t.TripDate); return `<div class="card tr" style="--c:${colOf(t.BusNo)}" data-act="showTrip" data-id="${esc(t.ID)}" role="button" tabindex="0">
     <div class="dbox"><i>${ML_D[d.getDay()]}</i><b>${d.getDate()}</b><span>${ML_M[d.getMonth()].slice(0, 4)}</span></div>
-    <div><h4>${esc(t.Place || '—')} <span class="muted en" style="font-size:13px">#${esc(t.SheetNo)}</span></h4><div class="m"><span>${esc(t.BusNo)}</span><span>${num(t.TotalKm).toLocaleString('en-IN')} കി.മീ</span><span>വാടക ${inr(t.Rent)}</span><span>ചെലവ് ${inr(t.TotalExpense)}</span><span>ട്രിപ്പ് ബാലൻസ് <b class="${num(t.Balance) < 0 ? 'neg' : 'pos'}">${inr(t.Balance)}</b></span></div></div>
-    <div class="r"><span>ആകെ ബാലൻസ്</span><b>${inr(t.GrandBalance)}</b></div></div>`; }).join('')}</div>`;
+    <div><h4>${esc(t.Place || '—')} <span class="muted en" style="font-size:13px">#${esc(t.SheetNo)}</span></h4><div class="m"><span>${esc(t.BusNo)}</span><span>${num(t.TotalKm).toLocaleString('en-IN')} കി.മീ</span><span>വാടക ${inr(t.Rent)}</span><span>ചെലവ് ${inr(t.TotalExpense)}</span>${isOwner() ? `<span>ട്രിപ്പ് ബാലൻസ് <b class="${num(t.Balance) < 0 ? 'neg' : 'pos'}">${inr(t.Balance)}</b></span>` : ''}</div></div>
+    ${isOwner() ? `<div class="r"><span>ആകെ ബാലൻസ്</span><b>${inr(t.GrandBalance)}</b></div>` : `<div class="r"><span>ബാലൻസ്</span><b>${inr(t.Balance)}</b></div>`}</div>`; }).join('')}</div>`;
 }
 
 function sheetView(t) {
   const row = (l, v, cls) => `<tr class="${cls || ''}"><td>${l}</td><td style="font-family:var(--en);font-weight:800;font-size:19px;color:#1f3a9a;text-align:right;padding-right:12px">${num(v) ? num(v).toLocaleString('en-IN') : '—'}</td><td>—</td></tr>`;
-  const wa = `*GRAND MERIDIAN · COLLECTION SHEET #${t.SheetNo}*\nവണ്ടി: ${t.BusNo}\nതിയ്യതി: ${fmtD(t.TripDate)}\nസ്ഥലം: ${t.Place}\nകി.മീ: ${t.KmStart} → ${t.KmClose} (${t.TotalKm})\nവാടക: ${inr(t.Rent)}\nആകെ ചെലവ്: ${inr(t.TotalExpense)}\nബാലൻസ്: ${inr(t.Balance)}\nമുമ്പത്തെ ബാലൻസ്: ${inr(t.PrevBalance)}\nആകെ ബാലൻസ്: ${inr(t.GrandBalance)}`;
+  const wa = `*GRAND MERIDIAN · COLLECTION SHEET #${t.SheetNo}*\nവണ്ടി: ${t.BusNo}\nതിയ്യതി: ${fmtD(t.TripDate)}\nസ്ഥലം: ${t.Place}\nകി.മീ: ${t.KmStart} → ${t.KmClose} (${t.TotalKm})\nവാടക: ${inr(t.Rent)}\nആകെ ചെലവ്: ${inr(t.TotalExpense)}\nഡ്രൈവർ ബത്ത: ${inr(t.DriverBatha)}\nക്ലീനർ ബത്ത: ${inr(t.CleanerBatha)}\nബാലൻസ്: ${inr(t.Balance)}` + (isOwner() ? `\nമുമ്പത്തെ ബാലൻസ്: ${inr(t.PrevBalance)}\nആകെ ബാലൻസ്: ${inr(t.GrandBalance)}` : '');
   return `<div class="paper" style="margin:0">
     <div class="ph1"><b>GRAND MERIDIAN</b><i>MALAPPURAM</i><u>COLLECTION SHEET</u></div><div class="sno">${esc(t.SheetNo)}</div>
     <div class="pl"><label>വണ്ടി നമ്പർ: <output>${esc(t.BusNo)}</output></label><label>തിയ്യതി: <output>${esc(fmtD(t.TripDate))}</output></label>
@@ -933,7 +956,7 @@ function sheetView(t) {
     <label>ആകെ. കി.മീ. <output>${esc(t.TotalKm)}</output></label><label>സ്ഥലം: <output style="font-family:var(--ml)">${esc(t.Place)}</output></label></div>
     <table class="pt"><thead><tr><th>ഇനം</th><th>Rs.</th><th>Ps.</th></tr></thead><tbody>
     ${row('വാടക', t.Rent)}${row('ഡ്രൈവർ ബത്ത', t.DriverBatha)}${row('ക്ലീനർ ബത്ത', t.CleanerBatha)}${row('ഡീസൽ', t.Diesel1)}${row('ഡീസൽ', t.Diesel2)}${row('ഡീസൽ', t.Diesel3)}${row('ആകെ ചെലവ്', t.TotalExpense, 'calc')}${row('ബാലൻസ്', t.Balance, 'calc')}</tbody></table>
-    <table class="pt" style="margin-top:18px"><tbody>${row('മുമ്പത്തെ ബാലൻസ്', t.PrevBalance)}${row('ട്രിപ്പ് ബാലൻസ്', t.TripBalance)}${row('ബാലൻസ്', t.BalanceAfter)}${row('ബില്ലുകൾ', t.Bills)}${row('മറ്റു ചെലവുകൾ', t.OtherExpenses)}${row('ആകെ ബാലൻസ്', t.GrandBalance, 'calc big')}</tbody></table>
+    ${isOwner() ? `<table class="pt" style="margin-top:18px"><tbody>${row('മുമ്പത്തെ ബാലൻസ്', t.PrevBalance)}${row('ട്രിപ്പ് ബാലൻസ്', t.TripBalance)}${row('ബാലൻസ്', t.BalanceAfter)}${row('ബില്ലുകൾ', t.Bills)}${row('മറ്റു ചെലവുകൾ', t.OtherExpenses)}${row('ആകെ ബാലൻസ്', t.GrandBalance, 'calc big')}</tbody></table>` : ''}
     <div class="pf"><label>ഡ്രൈവർ: <output style="flex:1;border-bottom:2px dotted #777">${esc(t.DriverName)}</output></label><label>ക്ലീനർ: <output style="flex:1;border-bottom:2px dotted #777">${esc(t.CleanerName)}</output></label></div>
     <p class="hint">എൻട്രി: ${esc(t.EnteredBy)} · ${esc(t.CreatedAt)}</p>
     <div class="row" style="margin-top:14px"><button class="btn ghost" data-act="mclose">അടയ്ക്കുക</button><span class="sp"></span>
